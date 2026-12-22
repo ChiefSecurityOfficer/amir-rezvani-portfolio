@@ -341,3 +341,29 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
         languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }
 })();
+
+
+/* 9. Interactive project-card depth */
+(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduce || !finePointer) return;
+    document.querySelectorAll(".project-card-link").forEach((card) => {
+        let frame = 0;
+        card.addEventListener("pointermove", (event) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - .5;
+                const y = (event.clientY - rect.top) / rect.height - .5;
+                card.style.setProperty("--card-tilt-x", (x * 4.2).toFixed(2) + "deg");
+                card.style.setProperty("--card-tilt-y", (y * -4.2).toFixed(2) + "deg");
+            });
+        });
+        card.addEventListener("pointerleave", () => {
+            cancelAnimationFrame(frame);
+            card.style.setProperty("--card-tilt-x", "0deg");
+            card.style.setProperty("--card-tilt-y", "0deg");
+        });
+    });
+})();
