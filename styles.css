@@ -1823,3 +1823,130 @@ body.has-scrolled .site-header {
  left:50%;
  transform:translate(-50%,-50%);
 }
+
+
+/* 22. Scroll-driven immersive experience */
+body { --scroll-progress: 0; --scroll-hue: 190; }
+.background-grid {
+    transform: translate3d(0, calc(var(--scroll-progress) * -34px), 0);
+    transition: opacity .4s ease;
+}
+.ambient-one {
+    transform: translate3d(0, calc(var(--scroll-progress) * 150px), 0);
+    transition: transform .18s linear;
+}
+.ambient-two {
+    transform: translate3d(0, calc(var(--scroll-progress) * -125px), 0);
+    transition: transform .18s linear;
+}
+.section {
+    isolation: isolate;
+    --section-progress: 0;
+}
+.section::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(ellipse at 82% 28%, rgba(52,205,225,.105), transparent 42%),
+      radial-gradient(ellipse at 12% 76%, rgba(133,92,230,.09), transparent 38%);
+    transition: opacity .8s ease;
+}
+.section.scroll-current::before { opacity: 1; }
+.section.scroll-current .section-index {
+    text-shadow: 0 0 18px rgba(67,224,237,.45);
+}
+.hero-visual {
+    translate: 0 var(--hero-scroll-shift, 0px);
+    transition: translate .08s linear;
+}
+.motion-reveal {
+    will-change: opacity, transform;
+}
+.expertise-grid .motion-reveal,
+.projects-grid .motion-reveal,
+.research-layout .motion-reveal {
+    transition-delay: calc(var(--card-index, 0) * 85ms);
+}
+.scroll-experience-rail {
+    position: fixed;
+    z-index: 120;
+    left: clamp(14px, 2.2vw, 34px);
+    top: 50%;
+    width: 150px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    direction: ltr;
+    opacity: .78;
+    transition: opacity .35s ease, transform .35s ease;
+}
+.scroll-experience-rail.is-hidden { opacity: 0; transform: translate(-8px,-50%); }
+.scroll-rail-track {
+    position: relative;
+    width: 2px;
+    height: 190px;
+    flex: 0 0 2px;
+    border-radius: 2px;
+    background: rgba(130,177,204,.18);
+    overflow: hidden;
+}
+.scroll-rail-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg,#5de8e8,#8d72f2);
+    transform: scaleY(var(--scroll-progress,0));
+    transform-origin: top center;
+    box-shadow: 0 0 12px rgba(76,220,235,.45);
+}
+.scroll-rail-marker {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--scroll-progress,0) * 100%);
+    width: 8px;
+    height: 8px;
+    border: 1px solid #d5ffff;
+    border-radius: 50%;
+    background: #54dce8;
+    box-shadow: 0 0 14px rgba(84,220,232,.8);
+    transform: translate(-50%,-50%);
+}
+.scroll-rail-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: #a9bfd0;
+    font: 8px/1.4 Inter,sans-serif;
+    letter-spacing: 1.6px;
+    text-shadow: 0 2px 12px #020711;
+}
+.scroll-rail-copy strong {
+    color: #e6fbff;
+    font-size: 10px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+.scroll-rail-copy span { color: #65dce8; }
+@media (max-width: 1100px) {
+    .scroll-experience-rail { left: 12px; width: auto; }
+    .scroll-rail-copy { display:none; }
+    .scroll-rail-track { height: 130px; }
+}
+@media (max-width: 760px) {
+    .scroll-experience-rail { left: 8px; opacity: .5; }
+    .scroll-rail-track { height: 90px; }
+    .section::before { opacity: .32; }
+    .section.scroll-current::before { opacity: .65; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .background-grid,.ambient-one,.ambient-two,.hero-visual { transform:none; translate:none; transition:none; }
+    .section::before { transition:none; }
+    .scroll-experience-rail { transition:none; }
+}
