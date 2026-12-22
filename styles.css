@@ -1805,3 +1805,21 @@ body.has-scrolled .site-header {
 @media(prefers-reduced-motion:reduce) {
  .scene-orbit,.scene-core { animation:none; }
 }
+
+
+/* 21. Center the orbital geometry explicitly inside the hero scene */
+.immersive-scene { position:absolute; }
+.scene-orbit {
+ top:50%;
+ left:50%;
+ transform-origin:center;
+}
+.scene-orbit-a { transform:translate(-50%,-50%) rotate(-28deg) rotateX(66deg); }
+.scene-orbit-b { transform:translate(-50%,-50%) rotate(48deg) rotateX(66deg); }
+.scene-orbit-c { transform:translate(-50%,-50%) rotate(8deg) rotateX(72deg); }
+.scene-core {
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+}
