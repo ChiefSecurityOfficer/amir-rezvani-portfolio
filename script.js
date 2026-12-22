@@ -367,3 +367,34 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
         });
     });
 })();
+
+
+/* 10. Fine pointer spotlight for project cards */
+(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduceMotion || !finePointer) return;
+    document.querySelectorAll(".project-card-link").forEach((card) => {
+        let frame = 0;
+        const reset = () => {
+            card.style.setProperty("--pointer-x", "50%");
+            card.style.setProperty("--pointer-y", "50%");
+        };
+        card.addEventListener("pointermove", (event) => {
+            if (frame) cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const rect = card.getBoundingClientRect();
+                const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+                const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+                card.style.setProperty("--pointer-x", x.toFixed(1) + "%");
+                card.style.setProperty("--pointer-y", y.toFixed(1) + "%");
+            });
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            reset();
+        });
+        card.addEventListener("blur", reset, true);
+    });
+})();
