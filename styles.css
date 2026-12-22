@@ -1950,3 +1950,87 @@ body { --scroll-progress: 0; --scroll-hue: 190; }
     .section::before { transition:none; }
     .scroll-experience-rail { transition:none; }
 }
+
+
+/* 23. Immersive 3D project showcase */
+.projects-grid { perspective: 1400px; }
+.project-card-link {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transform: perspective(1100px) rotateX(var(--card-tilt-y,0deg)) rotateY(var(--card-tilt-x,0deg));
+    transition: transform .42s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease;
+    will-change: transform;
+}
+.project-card-link:hover {
+    transform: perspective(1100px) rotateX(var(--card-tilt-y,0deg)) rotateY(var(--card-tilt-x,0deg)) translateY(-7px);
+    border-color: rgba(82,220,238,.42);
+    box-shadow: 0 24px 70px rgba(0,0,0,.32), 0 0 34px rgba(54,217,238,.08);
+}
+.project-stage {
+    --stage-accent: 73,220,235;
+    position: relative;
+    height: 158px;
+    margin: -2px -2px 24px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(var(--stage-accent),.2);
+    border-radius: 13px;
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(var(--stage-accent),.13), transparent 48%),
+      linear-gradient(135deg,rgba(8,18,35,.98),rgba(12,21,42,.78));
+    transform: translateZ(24px);
+}
+.project-stage::after {
+    content:"";
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.035) 48%,transparent 68%);
+    transform:translateX(-100%);
+    transition:transform .8s ease;
+}
+.project-card-link:hover .project-stage::after { transform:translateX(100%); }
+.stage-grid {
+    position:absolute;inset:0;opacity:.38;
+    background-image:linear-gradient(rgba(119,176,208,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(119,176,208,.12) 1px,transparent 1px);
+    background-size:22px 22px;
+    mask-image:radial-gradient(ellipse at center,#000 20%,transparent 78%);
+}
+.stage-ring {
+    position:absolute;left:50%;top:50%;display:block;
+    width:118px;height:68px;border:1px solid rgba(var(--stage-accent),.58);
+    border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg) rotateX(65deg);
+    box-shadow:0 0 18px rgba(var(--stage-accent),.08);
+}
+.stage-ring.ring-b { width:160px;height:94px;transform:translate(-50%,-50%) rotate(54deg) rotateX(66deg);border-color:rgba(158,130,255,.52); }
+.stage-ring.ring-c { width:202px;height:52px;transform:translate(-50%,-50%) rotate(8deg) rotateX(70deg);border-color:rgba(87,160,255,.42); }
+.stage-core {
+    position:absolute;left:50%;top:50%;z-index:2;
+    display:grid;place-items:center;width:47px;height:47px;
+    border:1px solid rgba(var(--stage-accent),.72);border-radius:50%;
+    color:#e7fcff;background:radial-gradient(circle at 35% 30%,rgba(var(--stage-accent),.4),rgba(8,17,34,.96) 72%);
+    box-shadow:0 0 28px rgba(var(--stage-accent),.24),inset 0 0 18px rgba(var(--stage-accent),.2);
+    transform:translate(-50%,-50%) translateZ(18px);
+    font:800 12px/1 Inter,sans-serif;letter-spacing:1px;
+}
+.stage-node { position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:rgb(var(--stage-accent));box-shadow:0 0 12px 3px rgba(var(--stage-accent),.4); }
+.stage-node.node-a { top:26%;left:29%; }
+.stage-node.node-b { right:25%;bottom:23%;background:#b89aff;box-shadow:0 0 12px 3px rgba(184,154,255,.42); }
+.stage-node.node-c { right:18%;top:31%;background:#7faaff;box-shadow:0 0 12px 3px rgba(127,170,255,.42); }
+.stage-readout { position:absolute;z-index:2;color:rgba(193,225,238,.7);font:7px/1.3 Inter,sans-serif;letter-spacing:1.2px; }
+.stage-readout.readout-a { top:14px;left:15px; }
+.stage-readout.readout-b { right:15px;bottom:13px; }
+.stage-ot { --stage-accent: 65,224,205; }
+.stage-nct { --stage-accent: 89,190,242; }
+.stage-sentrix { --stage-accent: 104,177,255; }
+.stage-quantum { --stage-accent: 174,133,255; }
+.stage-jarvis { --stage-accent: 82,220,235; }
+.project-card-link h3,.project-card-link p,.project-card-link .project-top,.project-card-link .project-tags { transform:translateZ(14px); }
+.project-card-link .project-top { margin-bottom:16px; }
+@media(max-width:600px) {
+    .project-stage { height:136px;margin-bottom:20px; }
+    .stage-ring.ring-c { width:170px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .project-card-link,.project-stage::after { transition:none; }
+    .project-card-link:hover { transform:none; }
+}
