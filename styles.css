@@ -2225,3 +2225,59 @@ body { --scroll-progress: 0; --scroll-hue: 190; }
 @media(prefers-reduced-motion:reduce) {
     .scene-halo,.scene-shell,.scene-core i,.scene-node { animation:none !important; }
 }
+
+
+/* 26. Scroll experience refinement — progress telemetry and section pacing */
+.scroll-experience-rail {
+    opacity: .9;
+    filter: drop-shadow(0 8px 22px rgba(0,0,0,.24));
+}
+.scroll-rail-track {
+    width: 3px;
+    flex-basis: 3px;
+    height: 204px;
+    background: linear-gradient(180deg,rgba(91,220,231,.12),rgba(145,111,238,.18));
+}
+.scroll-rail-fill {
+    background: linear-gradient(180deg,#73f0e5 0%,#54c8e8 52%,#9275f4 100%);
+}
+.scroll-rail-marker {
+    top: 0;
+    transition: top .12s linear;
+    will-change: top;
+}
+.scroll-rail-percent {
+    margin-top: 3px;
+    color: rgba(157,190,211,.62);
+    font: 700 7px/1.4 Inter,sans-serif;
+    letter-spacing: 1.25px;
+}
+.section {
+    scroll-margin-top: 92px;
+}
+.section.scroll-current .section-heading h2 {
+    text-shadow: 0 0 28px rgba(67,224,237,.12);
+}
+.section-heading,
+.about-main,
+.info-card,
+.expertise-card,
+.project-card,
+.research-item,
+.contact-panel {
+    backface-visibility: hidden;
+}
+@media (max-width: 1100px) {
+    .scroll-rail-track { height: 148px; }
+    .scroll-rail-percent { display:none; }
+}
+@media (max-width: 760px) {
+    .scroll-experience-rail { opacity: .58; }
+    .scroll-rail-track { height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-rail-marker { transition: none; }
+    .section-heading,.about-main,.info-card,.expertise-card,.project-card,.research-item,.contact-panel {
+        backface-visibility: visible;
+    }
+}
