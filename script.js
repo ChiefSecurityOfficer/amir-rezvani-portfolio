@@ -408,3 +408,26 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
         card.addEventListener("blur", reset, true);
     });
 })();
+
+
+/* 11. Interactive systems-method narrative */
+(() => {
+    const panel = document.querySelector(".method-interface");
+    if (!panel) return;
+    const tabs = [...panel.querySelectorAll("[data-method-target]")];
+    const copies = [...panel.querySelectorAll("[data-method-copy]")];
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const target = tab.dataset.methodTarget;
+            panel.dataset.method = target;
+            tabs.forEach((item) => {
+                const active = item === tab;
+                item.classList.toggle("is-active", active);
+                item.setAttribute("aria-pressed", String(active));
+            });
+            copies.forEach((copy) => {
+                copy.classList.toggle("is-active", copy.dataset.methodCopy === target);
+            });
+        });
+    });
+})();
