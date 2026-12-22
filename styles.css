@@ -1243,3 +1243,171 @@ body.lang-en .footer-content {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* =========================================
+   16. IMMERSIVE 3D EXPERIENCE — subtle layer
+   Lightweight CSS scene; no WebGL dependency.
+========================================= */
+.hero {
+    isolation: isolate;
+    perspective: 1200px;
+}
+.hero-visual {
+    transform-style: preserve-3d;
+    transform: translate3d(var(--hero-x, 0px), var(--hero-y, 0px), 0);
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+.visual-frame {
+    transform: translateZ(28px);
+    overflow: visible;
+    background:
+        linear-gradient(145deg, rgba(10, 25, 43, .76), rgba(17, 18, 42, .62));
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.38),
+        0 0 55px rgba(54,217,238,.055),
+        inset 0 1px rgba(255,255,255,.07);
+}
+.avatar-placeholder {
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(54,217,238,.13), transparent 56%),
+        radial-gradient(ellipse at 80% 90%, rgba(156,114,255,.13), transparent 45%),
+        linear-gradient(145deg, #0d1b2c, #080e1d 75%);
+}
+.profile-avatar {
+    transform: translateZ(18px);
+}
+.immersive-scene {
+    position: absolute;
+    z-index: 1;
+    inset: 3% -13%;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    opacity: .9;
+}
+.scene-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 108%;
+    height: 45%;
+    border: 1px solid rgba(54,217,238,.24);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    box-shadow: 0 0 22px rgba(54,217,238,.035);
+}
+.scene-orbit-a { transform: translate(-50%,-50%) rotate(-28deg) rotateX(63deg); }
+.scene-orbit-b {
+    width: 92%; height: 63%;
+    border-color: rgba(156,114,255,.27);
+    transform: translate(-50%,-50%) rotate(53deg) rotateX(62deg);
+}
+.scene-orbit-c {
+    width: 120%; height: 35%;
+    border-color: rgba(67,140,255,.2);
+    transform: translate(-50%,-50%) rotate(12deg) rotateY(58deg);
+}
+.scene-core {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 58px; height: 58px;
+    display: grid; place-items: center;
+    border: 1px solid rgba(96,232,245,.7);
+    border-radius: 50%;
+    color: #dffcff;
+    background: radial-gradient(circle, rgba(54,217,238,.3), rgba(13,25,48,.85) 70%);
+    box-shadow: 0 0 28px rgba(54,217,238,.24), inset 0 0 18px rgba(54,217,238,.18);
+    font: 800 14px "Inter", sans-serif;
+    transform: translate(-50%,-50%) translateZ(42px);
+}
+.scene-node {
+    position: absolute;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 13px var(--cyan);
+}
+.node-one { left: 13%; top: 27%; }
+.node-two { right: 12%; top: 36%; background: var(--purple); box-shadow: 0 0 13px var(--purple); }
+.node-three { left: 26%; bottom: 17%; width: 5px; height: 5px; }
+.scene-coordinate {
+    position: absolute;
+    right: 3%; bottom: 8%;
+    color: rgba(155,190,218,.48);
+    font: 9px "Inter", sans-serif;
+    letter-spacing: 2px;
+}
+.floating-data {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    border: 1px solid rgba(105,185,213,.2);
+    border-radius: 10px;
+    background: rgba(7,15,29,.76);
+    box-shadow: 0 12px 35px rgba(0,0,0,.24);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    direction: ltr;
+    font: 8px "Inter", sans-serif;
+    letter-spacing: 1px;
+    color: #9eb4ca;
+}
+.floating-data strong { color: #dffcff; font-size: 9px; font-weight: 700; }
+.data-top { top: 12%; right: -9%; }
+.data-bottom { bottom: 12%; left: -9%; flex-direction: column; align-items: flex-start; gap: 3px; }
+.data-pulse {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #64e8c1; box-shadow: 0 0 10px #64e8c1;
+}
+.scene-orbit-a { animation: orbit-drift 24s linear infinite; }
+.scene-orbit-b { animation: orbit-drift-reverse 32s linear infinite; }
+@keyframes orbit-drift { to { rotate: 360deg; } }
+@keyframes orbit-drift-reverse { to { rotate: -360deg; } }
+
+.section-heading,
+.about-main,
+.info-card,
+.expertise-card,
+.project-card,
+.research-item,
+.contact-panel {
+    transform-style: preserve-3d;
+}
+.motion-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .65s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.motion-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.expertise-card,
+.project-card,
+.info-card {
+    transition:
+        transform .45s cubic-bezier(.2,.7,.2,1),
+        border-color .3s ease,
+        background .3s ease,
+        box-shadow .45s ease;
+}
+.expertise-card:hover,
+.project-card:hover,
+.info-card:hover {
+    box-shadow: 0 18px 48px rgba(0,0,0,.2), 0 0 25px rgba(54,217,238,.045);
+}
+.site-header { transition: background .35s ease, border-color .35s ease; }
+body.has-scrolled .site-header {
+    background: rgba(5,10,20,.94);
+    border-color: rgba(54,217,238,.16);
+}
+@media (max-width: 760px) {
+    .immersive-scene { inset: 0 -8%; opacity: .48; }
+    .floating-data { display: none; }
+    .hero-visual { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scene-orbit-a, .scene-orbit-b { animation: none !important; }
+    .motion-reveal { opacity: 1; transform: none; transition: none; }
+}
