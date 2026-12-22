@@ -2281,3 +2281,171 @@ body { --scroll-progress: 0; --scroll-hue: 190; }
         backface-visibility: visible;
     }
 }
+
+
+/* 27. Advanced project pages — architecture, metrics and technical flows */
+.project-systems-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 18px 0 58px;
+    padding: clamp(22px,3.5vw,38px);
+    border: 1px solid rgba(89,210,229,.2);
+    border-radius: 22px;
+    background:
+      radial-gradient(ellipse at 12% 0%,rgba(54,217,238,.10),transparent 42%),
+      radial-gradient(ellipse at 100% 100%,rgba(156,114,255,.09),transparent 45%),
+      linear-gradient(145deg,rgba(16,28,47,.94),rgba(8,15,29,.94));
+    box-shadow: 0 24px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045);
+}
+.project-systems-panel::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    opacity:.28;
+    pointer-events:none;
+    background-image:linear-gradient(rgba(121,174,211,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(121,174,211,.07) 1px,transparent 1px);
+    background-size:32px 32px;
+    mask-image:linear-gradient(135deg,#000,transparent 78%);
+}
+.systems-heading { max-width:760px; margin-bottom:25px; }
+.systems-kicker {
+    display:inline-block;
+    margin-bottom:10px;
+    color:#72dfe5;
+    font:700 9px/1.5 Inter,sans-serif;
+    letter-spacing:2px;
+    direction:ltr;
+}
+.systems-heading h2 {
+    margin:0 0 8px;
+    color:#edf6ff;
+    font-size:clamp(20px,3vw,29px);
+    line-height:1.55;
+}
+.systems-heading p {
+    color:#9aadc5;
+    font-size:13px;
+    line-height:2;
+}
+.systems-metrics {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+    margin:24px 0 28px;
+}
+.systems-metric {
+    min-width:0;
+    padding:14px 13px;
+    border:1px solid rgba(137,174,211,.14);
+    border-radius:13px;
+    background:rgba(255,255,255,.027);
+}
+.systems-metric strong {
+    display:block;
+    overflow-wrap:anywhere;
+    color:#78e3e5;
+    font:800 clamp(15px,2vw,21px)/1.35 Inter,sans-serif;
+    direction:ltr;
+}
+.systems-metric span {
+    display:block;
+    margin-top:7px;
+    color:#91a5bf;
+    font-size:10px;
+    line-height:1.7;
+}
+.systems-flow {
+    display:flex;
+    align-items:stretch;
+    gap:8px;
+    direction:ltr;
+}
+.systems-node {
+    position:relative;
+    display:flex;
+    flex:1 1 0;
+    min-width:0;
+    min-height:118px;
+    flex-direction:column;
+    justify-content:center;
+    padding:17px 12px 14px;
+    border:1px solid rgba(76,207,222,.23);
+    border-radius:14px;
+    background:linear-gradient(155deg,rgba(40,78,100,.22),rgba(17,29,49,.78));
+    transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+    text-align:center;
+}
+.systems-node:hover {
+    transform:translateY(-4px);
+    border-color:rgba(105,231,226,.58);
+    box-shadow:0 12px 28px rgba(28,186,207,.09);
+}
+.systems-node i {
+    position:absolute;
+    top:9px;
+    left:11px;
+    color:rgba(126,161,190,.58);
+    font:700 9px Inter,sans-serif;
+    font-style:normal;
+}
+.systems-node b {
+    color:#e4f2ff;
+    font-size:clamp(10px,1.3vw,13px);
+    line-height:1.7;
+}
+.systems-node small {
+    display:block;
+    margin-top:8px;
+    color:#69cbd9;
+    font:700 8px/1.5 Inter,sans-serif;
+    letter-spacing:.8px;
+    overflow-wrap:anywhere;
+}
+.systems-link {
+    position:relative;
+    flex:0 0 18px;
+    align-self:center;
+    height:1px;
+    background:linear-gradient(90deg,rgba(82,216,224,.2),rgba(132,116,237,.85));
+}
+.systems-link::after {
+    content:"";
+    position:absolute;
+    right:0;
+    top:-3px;
+    width:6px;
+    height:6px;
+    border-top:1px solid #9c8bff;
+    border-right:1px solid #9c8bff;
+    transform:rotate(45deg);
+}
+.systems-footnote {
+    margin-top:20px;
+    padding:12px 15px;
+    border-left:2px solid rgba(91,220,224,.65);
+    border-radius:0 8px 8px 0;
+    background:rgba(91,220,224,.045);
+    color:#8fa4bd;
+    font-size:10px;
+    line-height:1.9;
+}
+body.lang-fa .project-systems-panel .en,
+body.lang-en .project-systems-panel .fa { display:none; }
+@media(max-width:760px) {
+    .systems-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .systems-flow { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .systems-link { display:none; }
+    .systems-node { min-height:105px; }
+}
+@media(max-width:420px) {
+    .project-systems-panel { padding:19px 15px; border-radius:16px; }
+    .systems-metrics { gap:8px; }
+    .systems-metric { padding:12px 10px; }
+    .systems-flow { grid-template-columns:1fr 1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .systems-node { transition:none; }
+    .systems-node:hover { transform:none; }
+}
