@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SENTRIX-X | Network Traffic Analysis and Industrial Protocol Inspection">
+    <meta name="theme-color" content="#080d19">
+    <title>SENTRIX-X | Amir Rezvani</title>
+    <link rel="stylesheet" href="../styles.css">
+
+    <style>
+        .project-page {
+            padding: 130px 0 80px;
+            min-height: 100vh;
+        }
+
+        .project-hero {
+            margin-bottom: 45px;
+        }
+
+        .project-back {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #55e6df;
+            text-decoration: none;
+        }
+
+        .project-label {
+            color: #55e6df;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .project-hero h1 {
+            font-size: clamp(38px, 7vw, 68px);
+            margin-bottom: 20px;
+        }
+
+        .project-lead {
+            max-width: 850px;
+            line-height: 2.1;
+            opacity: .85;
+        }
+
+        .project-status {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 9px 16px;
+            border: 1px solid rgba(85,230,223,.35);
+            border-radius: 30px;
+            color: #55e6df;
+            font-size: 12px;
+        }
+
+        .project-section {
+            margin-top: 65px;
+        }
+
+        .project-section h2 {
+            margin-bottom: 25px;
+            font-size: 25px;
+        }
+
+        .project-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .project-detail-card {
+            padding: 25px;
+            border-radius: 16px;
+            line-height: 1.9;
+        }
+
+        .project-detail-card h3 {
+            margin-bottom: 12px;
+            color: #55e6df;
+        }
+
+        .project-detail-card p {
+            opacity: .8;
+        }
+
+        .project-list {
+            padding-right: 22px;
+            line-height: 2.3;
+        }
+
+        body.lang-en .project-list {
+            padding-right: 0;
+            padding-left: 22px;
+        }
+
+        .project-code {
+            direction: ltr;
+            text-align: left;
+            padding: 22px;
+            border-radius: 14px;
+            background: rgba(0,0,0,.35);
+            border: 1px solid rgba(85,230,223,.15);
+            overflow-x: auto;
+            color: #55e6df;
+            font-family: Consolas, monospace;
+            line-height: 1.9;
+        }
+
+        .project-note {
+            margin-top: 30px;
+            padding: 22px;
+            border-right: 3px solid #55e6df;
+            background: rgba(85,230,223,.06);
+            line-height: 2;
+        }
+
+        body.lang-en .project-note {
+            border-right: none;
+            border-left: 3px solid #55e6df;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .project-links a {
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .project-page {
+                padding-top: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body class="lang-fa">
+
+    <div class="background-grid"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">AR</span>
+                <span class="brand-name">AMIR <strong>REZVANI</strong></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="../index.html#projects"
+                   data-fa="بازگشت به پروژه‌ها"
+                   data-en="Back to Projects">بازگشت به پروژه‌ها</a>
+            </div>
+
+            <button class="language-switch" id="languageSwitch" type="button">
+                <span>EN</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="project-page">
+        <div class="container">
+
+            <section class="project-hero">
+                <a href="../index.html#projects" class="project-back"
+                   data-fa="← بازگشت به پورتفولیو"
+                   data-en="← Back to Portfolio">
+                    ← بازگشت به پورتفولیو
+                </a>
+
+                <div class="project-label">NETWORK ANALYSIS // INDUSTRIAL PROTOCOLS</div>
+
+                <h1>SENTRIX-X</h1>
+
+                <p class="project-lead"
+                   data-fa="SENTRIX-X یک محیط تحلیلی برای بررسی ترافیک شبکه، تحلیل فایل‌های PCAP، استخراج داده‌های پروتکل‌های صنعتی و ارزیابی رفتار ارتباطات است. هدف این پروژه تبدیل داده خام شبکه به اطلاعات قابل تحلیل و قابل استفاده برای بررسی‌های فنی و امنیتی است."
+                   data-en="SENTRIX-X is an analytical environment for network traffic inspection, PCAP analysis, industrial protocol data extraction and communication behavior assessment. Its goal is to transform raw network data into actionable technical and security insights.">
+                    SENTRIX-X یک محیط تحلیلی برای بررسی ترافیک شبکه، تحلیل فایل‌های
+                    PCAP، استخراج داده‌های پروتکل‌های صنعتی و ارزیابی رفتار ارتباطات است.
+                    هدف این پروژه تبدیل داده خام شبکه به اطلاعات قابل تحلیل و قابل استفاده
+                    برای بررسی‌های فنی و امنیتی است.
+                </p>
+
+                <span class="project-status"
+                      data-fa="وضعیت: توسعه و آزمون فنی"
+                      data-en="Status: Development & Technical Testing">
+                    وضعیت: توسعه و آزمون فنی
+                </span>
+            </section>
+
+            <section class="project-section">
+                <h2 data-fa="نمای کلی پروژه" data-en="Project Overview">
+                    نمای کلی پروژه
+                </h2>
+
+                <div class="project-detail-grid">
+
+                    <article class="project-detail-card glass-card">
+                        <h3 data-fa="تحلیل PCAP" data-en="PCAP Analysis">تحلیل PCAP</h3>
+                        <p data-fa="پردازش فایل‌های ضبط‌شده شبکه و استخراج اطلاعات بسته‌ها و جریان‌های ارتباطی."
+                           data-en="Processing captured network files and extracting packet and communication flow information.">
+                            پردازش فایل‌های ضبط‌شده شبکه و استخراج اطلاعات بسته‌ها
+                            و جریان‌های ارتباطی.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3 data-fa="تحلیل Modbus" data-en="Modbus Inspection">تحلیل Modbus</h3>
+                        <p data-fa="بررسی ساختار پیام‌ها و داده‌های پروتکل Modbus و تحلیل ارتباطات صنعتی."
+                           data-en="Inspecting message structures and Modbus protocol data to analyze industrial communications.">
+                            بررسی ساختار پیام‌ها و داده‌های پروتکل Modbus
+                            و تحلیل ارتباطات صنعتی.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3 data-fa="تحلیل جریان شبکه" data-en="Network Flow Analysis">تحلیل جریان شبکه</h3>
+                        <p data-fa="بررسی ارتباط میان مبدأ و مقصد، جریان‌های داده و الگوهای ارتباطی."
+                           data-en="Examining source-destination relationships, data flows and communication patterns.">
+                            بررسی ارتباط میان مبدأ و مقصد، جریان‌های داده
+                            و الگوهای ارتباطی.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3 data-fa="ارزیابی ارتباطات" data-en="Communication Assessment">ارزیابی ارتباطات</h3>
+                        <p data-fa="بررسی وضعیت پاسخ‌ها، ارتباطات تطبیق‌یافته و موارد عدم دریافت پاسخ."
+                           data-en="Examining response status, matched communications and cases where responses were not received.">
+                            بررسی وضعیت پاسخ‌ها، ارتباطات تطبیق‌یافته
+                            و موارد عدم دریافت پاسخ.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="project-section">
+                <h2 data-fa="معماری تحلیلی" data-en="Analytical Architecture">
+                    معماری تحلیلی
+                </h2>
+
+                <div class="project-detail-grid">
+
+                    <article class="project-detail-card glass-card">
+                        <h3>01 — Capture Input</h3>
+                        <p data-fa="دریافت داده از فایل‌های PCAP و ورودی‌های ضبط‌شده شبکه."
+                           data-en="Ingestion of PCAP files and captured network traffic.">
+                            دریافت داده از فایل‌های PCAP و ورودی‌های ضبط‌شده شبکه.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3>02 — Packet Processing</h3>
+                        <p data-fa="پردازش بسته‌ها و استخراج اطلاعات مورد نیاز برای تحلیل."
+                           data-en="Packet processing and extraction of information required for analysis.">
+                            پردازش بسته‌ها و استخراج اطلاعات مورد نیاز برای تحلیل.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3>03 — Protocol Analysis</h3>
+                        <p data-fa="شناسایی و بررسی داده‌های پروتکل‌های ارتباطی از جمله Modbus."
+                           data-en="Identification and inspection of communication protocol data, including Modbus.">
+                            شناسایی و بررسی داده‌های پروتکل‌های ارتباطی از جمله Modbus.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3>04 — Reporting</h3>
+                        <p data-fa="تجمیع نتایج، تحلیل جریان‌ها و ارائه خروجی قابل بررسی."
+                           data-en="Aggregation of results, flow analysis and generation of reviewable outputs.">
+                            تجمیع نتایج، تحلیل جریان‌ها و ارائه خروجی قابل بررسی.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="project-section">
+                <h2 data-fa="فناوری‌ها و مفاهیم" data-en="Technologies & Concepts">
+                    فناوری‌ها و مفاهیم
+                </h2>
+
+                <div class="project-detail-grid">
+                    <article class="project-detail-card glass-card">
+                        <h3>Python</h3>
+                        <p data-fa="زبان اصلی توسعه ابزارها و منطق پردازش داده."
+                           data-en="Primary language for tooling and data processing logic.">
+                            زبان اصلی توسعه ابزارها و منطق پردازش داده.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3>Scapy</h3>
+                        <p data-fa="استفاده از قابلیت‌های تحلیل و پردازش بسته‌های شبکه."
+                           data-en="Packet inspection and network traffic processing capabilities.">
+                            استفاده از قابلیت‌های تحلیل و پردازش بسته‌های شبکه.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3>PCAP</h3>
+                        <p data-fa="داده‌های ضبط‌شده برای تحلیل آفلاین ترافیک."
+                           data-en="Captured traffic data for offline network analysis.">
+                            داده‌های ضبط‌شده برای تحلیل آفلاین ترافیک.
+                        </p>
+                    </article>
+
+                    <article class="project-detail-card glass-card">
+                        <h3>Modbus</h3>
+                        <p data-fa="بررسی داده‌ها و ساختار ارتباطات مبتنی بر پروتکل صنعتی Modbus."
+                           data-en="Inspection of data and communication structures based on the Modbus industrial protocol.">
+                            بررسی داده‌ها و ساختار ارتباطات مبتنی بر پروتکل صنعتی Modbus.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="project-section">
+                <h2 data-fa="نمونه خروجی آزمون فنی" data-en="Technical Test Snapshot">
+                    نمونه خروجی آزمون فنی
+                </h2>
+
+                <p class="project-lead"
+                   data-fa="در یکی از آزمون‌های ثبت‌شده پروژه، داده‌های زیر در گزارش تحلیل شبکه استخراج شده‌اند:"
+                   data-en="In one recorded project test, the following metrics were extracted in the network analysis report:">
+                    در یکی از آزمون‌های ثبت‌شده پروژه، داده‌های زیر
+                    در گزارش تحلیل شبکه استخراج شده‌اند:
+                </p>
+
+                <div class="project-code">
+                    Packets Analyzed       : 5
+                    Modbus ADUs            : 4
+                    Network Flows          : 2
+                    Matched Communications : 1
+                    Response Timeouts      : 2
+                </div>
+
+                <div class="project-note"
+                     data-fa="این اعداد مربوط به یک اجرای آزمایشی مشخص هستند و نباید به‌عنوان معیار عملکرد عمومی یا نتیجه یک ارزیابی عملیاتی گسترده تفسیر شوند."
+                     data-en="These figures belong to a specific test execution and should not be interpreted as general performance benchmarks or the result of a broad operational assessment.">
+                    این اعداد مربوط به یک اجرای آزمایشی مشخص هستند و نباید
+                    به‌عنوان معیار عملکرد عمومی یا نتیجه یک ارزیابی عملیاتی گسترده تفسیر شوند.
+                </div>
+            </section>
+
+            <section class="project-section">
+                <h2 data-fa="هدف توسعه" data-en="Development Goals">
+                    هدف توسعه
+                </h2>
+
+                <ul class="project-list"
+                    data-fa="هدف توسعه SENTRIX-X ایجاد یک بستر تحلیلی قابل گسترش برای بررسی دقیق‌تر ارتباطات شبکه و پروتکل‌های صنعتی است. تمرکز توسعه بر افزایش دقت تحلیل، بهبود استخراج داده، مدیریت خطاها و تولید گزارش‌های ساختاریافته قرار دارد."
+                    data-en="The goal of SENTRIX-X is to build an extensible analytical platform for deeper inspection of network communications and industrial protocols. Development focuses on improving analysis accuracy, data extraction, error handling and structured reporting.">
+                    <li>ایجاد ساختار توسعه‌پذیر برای تحلیل ترافیک شبکه</li>
+                    <li>بهبود تحلیل داده‌های پروتکل‌های صنعتی</li>
+                    <li>بررسی دقیق‌تر جریان‌های ارتباطی و وضعیت پاسخ‌ها</li>
+                    <li>توسعه خروجی‌های ساختاریافته و قابل استفاده در بررسی‌های امنیتی</li>
+                </ul>
+            </section>
+
+            <section class="project-section">
+                <h2 data-fa="پیوندهای پروژه" data-en="Project Links">
+                    پیوندهای پروژه
+                </h2>
+
+                <div class="project-links">
+                    <a href="https://github.com/ChiefSecurityOfficer"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary">
+                        GitHub Profile ↗
+                    </a>
+
+                    <a href="../index.html#projects"
+                       class="btn btn-outline"
+                       data-fa="بازگشت به پروژه‌ها"
+                       data-en="Back to Projects">
+                        بازگشت به پروژه‌ها
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="brand footer-brand" href="../index.html">
+                <span class="brand-mark">AR</span>
+                <span class="brand-name">AMIR <strong>REZVANI</strong></span>
+            </a>
+
+            <p data-fa="SENTRIX-X | تحلیل ترافیک شبکه و پروتکل‌های صنعتی"
+               data-en="SENTRIX-X | Network Traffic & Industrial Protocol Analysis">
+                SENTRIX-X | تحلیل ترافیک شبکه و پروتکل‌های صنعتی
+            </p>
+
+            <span class="copyright">
+                © <span id="currentYear">2026</span> Amir Rezvani
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        const languageSwitch = document.getElementById("languageSwitch");
+
+        function applyLanguage(language) {
+            const lang = language === "en" ? "en" : "fa";
+
+            document.body.classList.toggle("lang-fa", lang === "fa");
+            document.body.classList.toggle("lang-en", lang === "en");
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-fa][data-en]").forEach(element => {
+                element.textContent = element.getAttribute(`data-${lang}`);
+            });
+
+            languageSwitch.innerHTML = `<span>${lang === "fa" ? "EN" : "FA"}</span>`;
+
+            localStorage.setItem("portfolio-language", lang);
+        }
+
+        languageSwitch.addEventListener("click", () => {
+            const current = document.body.classList.contains("lang-en") ? "en" : "fa";
+            applyLanguage(current === "fa" ? "en" : "fa");
+        });
+
+        const savedLanguage = localStorage.getItem("portfolio-language") || "fa";
+        applyLanguage(savedLanguage);
+
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>

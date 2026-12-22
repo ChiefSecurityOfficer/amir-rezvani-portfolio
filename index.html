@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="وب‌سایت رسمی امیر رضوانی؛ کارشناس مهندسی هسته‌ای و فعال در حوزه امنیت سایبری صنعتی، سیستم‌های کنترل و فناوری‌های هوشمند.">
+
+    <meta name="theme-color" content="#080d19">
+    <meta name="author" content="Amir Rezvani">
+
+    <meta property="og:title" content="Amir Rezvani | Nuclear Engineering & Industrial Cybersecurity">
+    <meta property="og:description" content="پورتفولیوی تخصصی امیر رضوانی در حوزه مهندسی هسته‌ای و امنیت سایبری صنعتی.">
+    <meta property="og:type" content="website">
+
+    <title>Amir Rezvani | Nuclear Engineering & Industrial Cybersecurity</title>
+
+    <link rel="stylesheet" href="styles.css">
+      <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <style>
+        .project-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .project-card-link:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-card-link:focus-visible {
+            outline: 2px solid #55e6df;
+            outline-offset: 5px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .contact-link {
+            overflow-wrap: anywhere;
+        }
+
+        /* Professional AR Avatar */
+        .avatar-placeholder {
+            width: 100%;
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .profile-avatar {
+            display: block;
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            margin: 0 auto;
+            filter:
+                drop-shadow(0 0 18px rgba(0, 220, 255, 0.25))
+                drop-shadow(0 0 30px rgba(130, 65, 255, 0.12));
+            transition:
+                transform 0.35s ease,
+                filter 0.35s ease;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.035);
+            filter:
+                drop-shadow(0 0 25px rgba(0, 220, 255, 0.35))
+                drop-shadow(0 0 40px rgba(130, 65, 255, 0.25));
+        }
+
+        .profile-extra {
+            margin-top: 20px;
+        }
+
+        .profile-extra .info-card {
+            margin-bottom: 12px;
+        }
+
+        .contact-link:hover {
+            border-color: rgba(85, 230, 223, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .avatar-placeholder {
+                min-height: 250px;
+                padding: 12px;
+            }
+
+            .profile-avatar {
+                max-width: 290px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .profile-avatar {
+                transition: none;
+            }
+
+            .profile-avatar:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-grid"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
+
+            <a class="brand" href="#home" aria-label="Amir Rezvani Home">
+                <span class="brand-mark">AR</span>
+                <span class="brand-name">AMIR <strong>REZVANI</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+                <a href="#about" data-fa="درباره من" data-en="About">درباره من</a>
+                <a href="#expertise" data-fa="تخصص‌ها" data-en="Expertise">تخصص‌ها</a>
+                <a href="#projects" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a>
+                <a href="#research" data-fa="پژوهش" data-en="Research">پژوهش</a>
+                <a href="#contact" data-fa="ارتباط" data-en="Contact">ارتباط</a>
+            </div>
+
+            <button class="language-switch" id="languageSwitch" type="button">
+                <span>EN</span>
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero section" id="home">
+
+            <div class="container hero-layout">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        <span data-fa="مهندسی هسته‌ای | امنیت سایبری صنعتی"
+                              data-en="Nuclear Engineering | Industrial Cybersecurity">
+                            مهندسی هسته‌ای | امنیت سایبری صنعتی
+                        </span>
+                    </div>
+
+                    <p class="hero-intro"
+                       data-fa="سلام، من هستم"
+                       data-en="Hello, I am">
+                        سلام، من هستم
+                    </p>
+
+                    <h1>
+                        امیر <span class="gradient-text">رضوانی</span>
+                    </h1>
+
+                    <h2 class="hero-title"
+                        data-fa="در مرز میان مهندسی، امنیت و فناوری"
+                        data-en="At the intersection of engineering, security and technology">
+                        در مرز میان مهندسی، امنیت و فناوری
+                    </h2>
+
+                    <p class="hero-description"
+                       data-fa="دانش‌آموخته مهندسی هسته‌ای و علاقه‌مند به امنیت سایبری صنعتی، سیستم‌های کنترل و زیرساخت‌های حیاتی. تمرکز من بر تحلیل سامانه‌های پیچیده، شناخت رفتار آن‌ها و توسعه راهکارهای فنی در پیوند میان مهندسی، امنیت و فناوری است."
+                       data-en="A Nuclear Engineering graduate interested in industrial cybersecurity, control systems and critical infrastructure. My focus is on analyzing complex systems, understanding their behavior and developing technical solutions at the intersection of engineering, security and technology.">
+                        دانش‌آموخته مهندسی هسته‌ای و علاقه‌مند به امنیت سایبری صنعتی،
+                        سیستم‌های کنترل و زیرساخت‌های حیاتی. تمرکز من بر تحلیل
+                        سامانه‌های پیچیده، شناخت رفتار آن‌ها و توسعه راهکارهای فنی
+                        در پیوند میان مهندسی، امنیت و فناوری است.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#projects" class="btn btn-primary"
+                           data-fa="مشاهده پروژه‌ها" data-en="Explore Projects">
+                            مشاهده پروژه‌ها
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline"
+                           data-fa="ارتباط با من" data-en="Get in Touch">
+                            ارتباط با من
+                        </a>
+
+                    </div>
+
+                    <div class="hero-tags">
+                        <span>ICS / OT Security</span>
+                        <span>Nuclear Engineering</span>
+                        <span>AI & Simulation</span>
+                    </div>
+
+                </div>
+
+                <!-- Professional AR Graphic Avatar -->
+                <div class="hero-visual">
+
+                    <div class="visual-frame">
+
+                        <div class="frame-corner corner-top-left"></div>
+                        <div class="frame-corner corner-top-right"></div>
+                        <div class="frame-corner corner-bottom-left"></div>
+                        <div class="frame-corner corner-bottom-right"></div>
+
+                        <div class="avatar-placeholder">
+
+                            <img
+                                src="assets/images/amir-avatar.png"
+                                alt="AR | Amir Rezvani - Nuclear Engineering & Industrial Cybersecurity"
+                                class="profile-avatar"
+                                width="360"
+                                height="360"
+                                fetchpriority="high"
+                            >
+
+                        </div>
+
+                        <div class="visual-coordinate coordinate-top">
+                            NUCLEAR ENGINEERING // CYBERSECURITY
+                        </div>
+
+                        <div class="visual-coordinate coordinate-bottom">
+                            SYSTEMS THINKING // 2026
+                        </div>
+
+                    </div>
+
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+
+                </div>
+
+            </div>
+
+            <div class="scroll-indicator">
+                <span data-fa="برای کاوش بیشتر اسکرول کنید"
+                      data-en="Scroll to explore">
+                    برای کاوش بیشتر اسکرول کنید
+                </span>
+                <span class="scroll-line"></span>
+            </div>
+
+        </section>
+
+        <!-- About -->
+        <section class="section about-section" id="about">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-index">01 / ABOUT</span>
+
+                    <h2 data-fa="درباره من" data-en="About Me">
+                        درباره من
+                    </h2>
+
+                    <p data-fa="نگاهی به مسیر تحصیلی، فنی و حوزه‌های علاقه‌مندی من"
+                       data-en="An overview of my academic background and technical interests">
+                        نگاهی به مسیر تحصیلی، فنی و حوزه‌های علاقه‌مندی من
+                    </p>
+
+                </div>
+
+                <div class="about-layout">
+
+                    <div class="about-main glass-card">
+
+                        <h3 data-fa="مهندسی، امنیت و نگاه سیستمی"
+                            data-en="Engineering, Security and Systems Thinking">
+                            مهندسی، امنیت و نگاه سیستمی
+                        </h3>
+
+                        <p data-fa="زمینه تحصیلی من مهندسی هسته‌ای است؛ حوزه‌ای که نگاه دقیق به سامانه‌های پیچیده، تحلیل رفتار سیستم‌ها و درک ارتباط میان اجزای مختلف را می‌طلبد."
+                           data-en="My academic background is in Nuclear Engineering, a field that demands precision, systems-level analysis and an understanding of how complex components interact.">
+                            زمینه تحصیلی من مهندسی هسته‌ای است؛ حوزه‌ای که نگاه دقیق
+                            به سامانه‌های پیچیده، تحلیل رفتار سیستم‌ها و درک ارتباط
+                            میان اجزای مختلف را می‌طلبد.
+                        </p>
+
+                        <p data-fa="در کنار این مسیر، تمرکز فنی و پژوهشی من به امنیت سایبری صنعتی، سیستم‌های کنترل و زیرساخت‌های حیاتی گسترش پیدا کرده است. برای من امنیت صرفاً مجموعه‌ای از ابزارها نیست؛ بلکه شناخت رفتار واقعی سیستم و حفاظت از عملکرد آن در شرایط عادی و غیرعادی است."
+                           data-en="Alongside this path, my technical and research interests extend to industrial cybersecurity, control systems and critical infrastructure. I see security not merely as a collection of tools, but as understanding system behavior and protecting its operation under normal and abnormal conditions.">
+                            در کنار این مسیر، تمرکز فنی و پژوهشی من به امنیت سایبری
+                            صنعتی، سیستم‌های کنترل و زیرساخت‌های حیاتی گسترش پیدا کرده
+                            است. برای من امنیت صرفاً مجموعه‌ای از ابزارها نیست؛ بلکه
+                            شناخت رفتار واقعی سیستم و حفاظت از عملکرد آن در شرایط
+                            عادی و غیرعادی است.
+                        </p>
+
+                        <p data-fa="علاقه به هوش مصنوعی، شبیه‌سازی، فیزیک کوانتومی و ساخت ابزارهای تحلیلی نیز بخش دیگری از مسیر فکری من را شکل می‌دهد."
+                           data-en="Artificial intelligence, simulation, quantum physics and analytical tool development are also part of my broader intellectual interests.">
+                            علاقه به هوش مصنوعی، شبیه‌سازی، فیزیک کوانتومی و ساخت
+                            ابزارهای تحلیلی نیز بخش دیگری از مسیر فکری من را شکل می‌دهد.
+                        </p>
+
+                    </div>
+
+                    <div class="about-side">
+
+                        <div class="info-card glass-card">
+                            <span class="info-label"
+                                  data-fa="مدرک تحصیلی"
+                                  data-en="Academic Degree">
+                                مدرک تحصیلی
+                            </span>
+
+                            <strong data-fa="کارشناسی مهندسی هسته‌ای"
+                                    data-en="B.Sc. in Nuclear Engineering">
+                                کارشناسی مهندسی هسته‌ای
+                            </strong>
+                        </div>
+
+                        <div class="info-card glass-card">
+                            <span class="info-label"
+                                  data-fa="تمرکز تخصصی"
+                                  data-en="Core Focus">
+                                تمرکز تخصصی
+                            </span>
+
+                            <strong>ICS / OT Security</strong>
+                        </div>
+
+                        <div class="info-card glass-card">
+                            <span class="info-label"
+                                  data-fa="رویکرد"
+                                  data-en="Approach">
+                                رویکرد
+                            </span>
+
+                            <strong data-fa="تحلیل و توسعه عملی"
+                                    data-en="Analysis & Practical Development">
+                                تحلیل و توسعه عملی
+                            </strong>
+                        </div>
+
+                        <div class="info-card glass-card">
+                            <span class="info-label"
+                                  data-fa="موقعیت فعالیت"
+                                  data-en="Locations">
+                                موقعیت فعالیت
+                            </span>
+
+                            <strong data-fa="تهران | خوزستان | اصفهان"
+                                    data-en="Tehran | Khuzestan | Isfahan">
+                                تهران | خوزستان | اصفهان
+                            </strong>
+                        </div>
+
+                        <div class="info-card glass-card">
+                            <span class="info-label"
+                                  data-fa="زبان‌ها"
+                                  data-en="Languages">
+                                زبان‌ها
+                            </span>
+
+                            <strong>English & Russian</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Expertise -->
+        <section class="section expertise-section" id="expertise">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-index">02 / EXPERTISE</span>
+
+                    <h2 data-fa="حوزه‌های تخصصی و علاقه‌مندی"
+                        data-en="Expertise & Interests">
+                        حوزه‌های تخصصی و علاقه‌مندی
+                    </h2>
+
+                    <p data-fa="حوزه‌هایی که مسیر فنی و پژوهشی من را شکل می‌دهند"
+                       data-en="The domains shaping my technical and research journey">
+                        حوزه‌هایی که مسیر فنی و پژوهشی من را شکل می‌دهند
+                    </p>
+
+                </div>
+
+                <div class="expertise-grid">
+
+                    <article class="expertise-card glass-card">
+                        <span class="card-number">01</span>
+                        <div class="expertise-icon">⌘</div>
+                        <h3>ICS / OT Security</h3>
+                        <p data-fa="امنیت سیستم‌های کنترل صنعتی، معماری شبکه‌های صنعتی، پایش غیرفعال، تحلیل تهدید و حفاظت از زیرساخت‌های حیاتی."
+                           data-en="Industrial control system security, industrial network architecture, passive monitoring, threat analysis and critical infrastructure protection.">
+                            امنیت سیستم‌های کنترل صنعتی، معماری شبکه‌های صنعتی،
+                            پایش غیرفعال، تحلیل تهدید و حفاظت از زیرساخت‌های حیاتی.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card glass-card">
+                        <span class="card-number">02</span>
+                        <div class="expertise-icon">⚛</div>
+                        <h3>Nuclear Engineering</h3>
+                        <p data-fa="علاقه‌مندی به سامانه‌های هسته‌ای، آشکارسازی پرتو، کاربرد رادیوایزوتوپ‌ها و تحلیل فرآیندهای مرتبط."
+                           data-en="Interests in nuclear systems, radiation detection, radioisotope applications and related process analysis.">
+                            علاقه‌مندی به سامانه‌های هسته‌ای، آشکارسازی پرتو،
+                            کاربرد رادیوایزوتوپ‌ها و تحلیل فرآیندهای مرتبط.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card glass-card">
+                        <span class="card-number">03</span>
+                        <div class="expertise-icon">◈</div>
+                        <h3>AI & Intelligent Systems</h3>
+                        <p data-fa="توسعه ابزارهای مبتنی بر هوش مصنوعی، مدل‌های محلی، تحلیل داده و بررسی کاربردهای هوش مصنوعی در سامانه‌های پیچیده."
+                           data-en="Development of AI-based tools, local models, data analysis and exploring AI applications in complex systems.">
+                            توسعه ابزارهای مبتنی بر هوش مصنوعی، مدل‌های محلی،
+                            تحلیل داده و بررسی کاربردهای هوش مصنوعی در سامانه‌های پیچیده.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card glass-card">
+                        <span class="card-number">04</span>
+                        <div class="expertise-icon">⌬</div>
+                        <h3>Digital Twin & Simulation</h3>
+                        <p data-fa="شبیه‌سازی فرآیندهای صنعتی، مدل‌سازی رفتار سیستم‌ها و بررسی تعامل میان فناوری عملیاتی و امنیت سایبری."
+                           data-en="Industrial process simulation, system behavior modeling and studying the interaction between operational technology and cybersecurity.">
+                            شبیه‌سازی فرآیندهای صنعتی، مدل‌سازی رفتار سیستم‌ها
+                            و بررسی تعامل میان فناوری عملیاتی و امنیت سایبری.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card glass-card">
+                        <span class="card-number">05</span>
+                        <div class="expertise-icon">⌁</div>
+                        <h3>Network Analysis & Python</h3>
+                        <p data-fa="تحلیل ترافیک شبکه، بررسی پروتکل‌های صنعتی، تحلیل بسته‌ها و توسعه ابزارهای فنی با پایتون."
+                           data-en="Network traffic analysis, industrial protocol inspection, packet analysis and technical tool development with Python.">
+                            تحلیل ترافیک شبکه، بررسی پروتکل‌های صنعتی،
+                            تحلیل بسته‌ها و توسعه ابزارهای فنی با پایتون.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card glass-card">
+                        <span class="card-number">06</span>
+                        <div class="expertise-icon">∿</div>
+                        <h3>Quantum & Physics</h3>
+                        <p data-fa="مطالعه فیزیک کوانتومی، ساختار فضا-زمان، اخترفیزیک و ارتباط میان مفاهیم بنیادی فیزیک و فناوری."
+                           data-en="Exploring quantum physics, spacetime structures, astrophysics and the relationship between fundamental physics and technology.">
+                            مطالعه فیزیک کوانتومی، ساختار فضا-زمان، اخترفیزیک
+                            و ارتباط میان مفاهیم بنیادی فیزیک و فناوری.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Projects -->
+        <section class="section projects-section" id="projects">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-index">03 / PROJECTS</span>
+
+                    <h2 data-fa="پروژه‌های منتخب"
+                        data-en="Selected Projects">
+                        پروژه‌های منتخب
+                    </h2>
+
+                    <p data-fa="نمونه‌هایی از فعالیت‌های فنی، آزمایشگاهی و توسعه‌ای"
+                       data-en="Selected technical, experimental and development initiatives">
+                        نمونه‌هایی از فعالیت‌های فنی، آزمایشگاهی و توسعه‌ای
+                    </p>
+
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- Project 01: OT Sentinel -->
+                    <a href="projects/ot-sentinel.html"
+                       class="project-card glass-card project-card-link">
+
+                        <div class="project-top">
+                            <span class="project-category">ICS / OT SECURITY</span>
+                            <span class="project-symbol">01 ↗</span>
+                        </div>
+
+                        <h3>OT Sentinel</h3>
+
+                        <p data-fa="مجموعه‌ای متمرکز بر امنیت سایبری سیستم‌های کنترل صنعتی، تحلیل تهدیدات، پایش شبکه‌های OT و توسعه محتوای تخصصی و آزمایشگاهی."
+                           data-en="An initiative focused on industrial control system cybersecurity, threat analysis, OT network monitoring and technical research and lab development.">
+                            مجموعه‌ای متمرکز بر امنیت سایبری سیستم‌های کنترل صنعتی،
+                            تحلیل تهدیدات، پایش شبکه‌های OT و توسعه محتوای تخصصی و آزمایشگاهی.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>IEC 62443</span>
+                            <span>ICS</span>
+                            <span>OT Monitoring</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 02: Nuclear-Cyber Twin Engine -->
+                    <a href="projects/nct.html"
+                       class="project-card glass-card project-card-link">
+
+                        <div class="project-top">
+                            <span class="project-category">CYBER-PHYSICAL SYSTEMS</span>
+                            <span class="project-symbol">02 ↗</span>
+                        </div>
+
+                        <h3>Nuclear-Cyber Twin Engine</h3>
+
+                        <p data-fa="محیط آزمایشگاهی برای شبیه‌سازی فرآیندهای صنعتی و بررسی ارتباط میان متغیرهای عملیاتی، تجهیزات کنترلی و سناریوهای امنیت سایبری."
+                           data-en="A laboratory environment for simulating industrial processes and examining the relationship between operational variables, control equipment and cybersecurity scenarios.">
+                            محیط آزمایشگاهی برای شبیه‌سازی فرآیندهای صنعتی و بررسی
+                            ارتباط میان متغیرهای عملیاتی، تجهیزات کنترلی و سناریوهای امنیت سایبری.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>Digital Twin</span>
+                            <span>PLC / SCADA</span>
+                            <span>Simulation</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 03: SENTRIX-X -->
+                    <a href="projects/sentrix-x.html"
+                       class="project-card glass-card project-card-link">
+
+                        <div class="project-top">
+                            <span class="project-category">NETWORK ANALYSIS</span>
+                            <span class="project-symbol">03 ↗</span>
+                        </div>
+
+                        <h3>SENTRIX-X</h3>
+
+                        <p data-fa="ابزار و محیط تحلیلی برای بررسی ترافیک شبکه، تحلیل PCAP، استخراج داده‌های پروتکل‌های صنعتی و ارزیابی رفتار ارتباطات."
+                           data-en="An analytical environment for network traffic inspection, PCAP analysis, industrial protocol data extraction and communication behavior assessment.">
+                            ابزار و محیط تحلیلی برای بررسی ترافیک شبکه، تحلیل PCAP،
+                            استخراج داده‌های پروتکل‌های صنعتی و ارزیابی رفتار ارتباطات.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>PCAP</span>
+                            <span>Modbus</span>
+                            <span>Python</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 04: QUANTUM-AI-LOCAL -->
+                    <a href="projects/quantum-ai-local.html"
+                       class="project-card glass-card project-card-link">
+
+                        <div class="project-top">
+                            <span class="project-category">QUANTUM / AI</span>
+                            <span class="project-symbol">04 ↗</span>
+                        </div>
+
+                        <h3>QUANTUM-AI-LOCAL</h3>
+
+                        <p data-fa="محیط آزمایشی برای بررسی مدل‌های یادگیری الهام‌گرفته از محاسبات کوانتومی و توسعه ابزارهای هوشمند به‌صورت محلی."
+                           data-en="An experimental environment for exploring quantum-inspired learning models and developing locally running intelligent tools.">
+                            محیط آزمایشی برای بررسی مدل‌های یادگیری الهام‌گرفته از
+                            محاسبات کوانتومی و توسعه ابزارهای هوشمند به‌صورت محلی.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>QNN</span>
+                            <span>AI</span>
+                            <span>Local Computing</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 05: JARVIS-X -->
+                    <a href="projects/jarvis-x.html"
+                       class="project-card glass-card project-card-link">
+
+                        <div class="project-top">
+                            <span class="project-category">LOCAL AI SYSTEMS</span>
+                            <span class="project-symbol">05 ↗</span>
+                        </div>
+
+                        <h3>JARVIS-X</h3>
+
+                        <p data-fa="دستیار هوشمند محلی با تمرکز بر اجرای مدل‌های زبانی، مدیریت حافظه و توسعه قابلیت‌های کاربردی روی سیستم شخصی."
+                           data-en="A local intelligent assistant focused on running language models, memory management and practical capabilities on personal hardware.">
+                            دستیار هوشمند محلی با تمرکز بر اجرای مدل‌های زبانی،
+                            مدیریت حافظه و توسعه قابلیت‌های کاربردی روی سیستم شخصی.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>LLM</span>
+                            <span>Ollama</span>
+                            <span>SQLite</span>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Research -->
+        <section class="section research-section" id="research">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-index">04 / RESEARCH</span>
+
+                    <h2 data-fa="علایق پژوهشی"
+                        data-en="Research Interests">
+                        علایق پژوهشی
+                    </h2>
+
+                    <p data-fa="پرسش‌هایی در مرز علوم پایه و فناوری‌های کاربردی"
+                       data-en="Questions at the intersection of fundamental science and applied technology">
+                        پرسش‌هایی در مرز علوم پایه و فناوری‌های کاربردی
+                    </p>
+
+                </div>
+
+                <div class="research-layout">
+
+                    <div class="research-item">
+                        <span>01</span>
+                        <div>
+                            <h3 data-fa="امنیت زیرساخت‌های حیاتی"
+                                data-en="Critical Infrastructure Security">
+                                امنیت زیرساخت‌های حیاتی
+                            </h3>
+
+                            <p data-fa="تحلیل تهدیدات، تاب‌آوری سایبری و امنیت سامانه‌های صنعتی و حساس."
+                               data-en="Threat analysis, cyber resilience and security of industrial and sensitive systems.">
+                                تحلیل تهدیدات، تاب‌آوری سایبری و امنیت سامانه‌های صنعتی و حساس.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="research-item">
+                        <span>02</span>
+                        <div>
+                            <h3 data-fa="فناوری‌های هسته‌ای و آشکارسازی پرتو"
+                                data-en="Nuclear Technologies & Radiation Detection">
+                                فناوری‌های هسته‌ای و آشکارسازی پرتو
+                            </h3>
+
+                            <p data-fa="فیزیک پرتو، آشکارسازها، کاربرد رادیوایزوتوپ‌ها و سامانه‌های اندازه‌گیری."
+                               data-en="Radiation physics, detectors, radioisotope applications and measurement systems.">
+                                فیزیک پرتو، آشکارسازها، کاربرد رادیوایزوتوپ‌ها و سامانه‌های اندازه‌گیری.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="research-item">
+                        <span>03</span>
+                        <div>
+                            <h3 data-fa="هوش مصنوعی و مدل‌سازی سیستم‌ها"
+                                data-en="Artificial Intelligence & System Modeling">
+                                هوش مصنوعی و مدل‌سازی سیستم‌ها
+                            </h3>
+
+                            <p data-fa="مدل‌های هوشمند، تحلیل داده و شبیه‌سازی رفتار سامانه‌های پیچیده."
+                               data-en="Intelligent models, data analysis and simulation of complex system behavior.">
+                                مدل‌های هوشمند، تحلیل داده و شبیه‌سازی رفتار سامانه‌های پیچیده.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="research-item">
+                        <span>04</span>
+                        <div>
+                            <h3 data-fa="فیزیک بنیادی و کوانتومی"
+                                data-en="Fundamental & Quantum Physics">
+                                فیزیک بنیادی و کوانتومی
+                            </h3>
+
+                            <p data-fa="مفاهیم کوانتومی، ساختار فضا-زمان و پرسش‌های بنیادین فیزیک."
+                               data-en="Quantum concepts, spacetime structures and fundamental questions in physics.">
+                                مفاهیم کوانتومی، ساختار فضا-زمان و پرسش‌های بنیادین فیزیک.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Contact -->
+        <section class="section contact-section" id="contact">
+
+            <div class="container">
+
+                <div class="contact-panel glass-card">
+
+                    <span class="section-index">05 / CONTACT</span>
+
+                    <h2 data-fa="بیایید درباره ایده‌ها صحبت کنیم."
+                        data-en="Let's talk about ideas.">
+                        بیایید درباره ایده‌ها صحبت کنیم.
+                    </h2>
+
+                    <p data-fa="برای ارتباط حرفه‌ای، همکاری پژوهشی یا گفت‌وگو درباره فناوری و امنیت صنعتی می‌توانید از راه‌های زیر اقدام کنید."
+                       data-en="For professional connections, research collaboration or discussions on technology and industrial security, feel free to reach out.">
+                        برای ارتباط حرفه‌ای، همکاری پژوهشی یا گفت‌وگو درباره فناوری
+                        و امنیت صنعتی می‌توانید از راه‌های زیر اقدام کنید.
+                    </p>
+
+                    <div class="contact-links">
+
+                        <!-- Email -->
+                        <a href="mailto:rezvanimhramir@gmail.com"
+                           class="contact-link">
+
+                            <span class="contact-icon">✉</span>
+
+                            <span>
+                                <small data-fa="ایمیل" data-en="Email">ایمیل</small>
+                                <strong>rezvanimhramir@gmail.com</strong>
+                            </span>
+
+                        </a>
+
+                        <!-- GitHub -->
+                        <a href="https://github.com/ChiefSecurityOfficer"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="contact-link">
+
+                            <span class="contact-icon">⌘</span>
+
+                            <span>
+                                <small>GitHub</small>
+                                <strong>ChiefSecurityOfficer</strong>
+                            </span>
+
+                        </a>
+
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/amir-rezvani-476a0a23b/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="contact-link"
+                           id="linkedinLink">
+
+                            <span class="contact-icon">in</span>
+
+                            <span>
+                                <small>LinkedIn</small>
+                                <strong>Amir Rezvani</strong>
+                            </span>
+
+                        </a>
+
+                        <!-- Telegram -->
+                        <a href="https://t.me/SOLIVAGANT260"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="contact-link">
+
+                            <span class="contact-icon">➤</span>
+
+                            <span>
+                                <small>Telegram</small>
+                                <strong>@SOLIVAGANT260</strong>
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <a class="brand footer-brand" href="#home">
+
+                <span class="brand-mark">AR</span>
+
+                <span class="brand-name">
+                    AMIR <strong>REZVANI</strong>
+                </span>
+
+            </a>
+
+            <p data-fa="طراحی‌شده برای نمایش مسیر فکری، پژوهشی و فنی."
+               data-en="A portfolio of technical, research and engineering interests.">
+                طراحی‌شده برای نمایش مسیر فکری، پژوهشی و فنی.
+            </p>
+
+            <span class="copyright">
+                © <span id="currentYear">2026</span> Amir Rezvani
+            </span>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

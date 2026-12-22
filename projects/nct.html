@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nuclear-Cyber Twin Engine — Industrial Process Simulation and OT Cybersecurity Research">
+    <meta name="theme-color" content="#080d19">
+    <title>Nuclear-Cyber Twin Engine | Amir Rezvani</title>
+    <link rel="stylesheet" href="../styles.css">
+
+    <style>
+        .project-page { max-width: 1120px; margin: auto; padding: 55px 24px 90px; }
+        .back-link { display: inline-block; margin-bottom: 42px; color: #55e6df; text-decoration: none; }
+        .project-hero { padding: 55px 0; }
+        .eyebrow { color: #55e6df; letter-spacing: 3px; font-size: 12px; }
+        .project-hero h1 { font-size: clamp(38px, 6vw, 68px); margin: 18px 0; }
+        .project-hero p { max-width: 780px; line-height: 2; opacity: .85; }
+        .project-meta, .tech-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .project-meta span, .tech-list span { border: 1px solid #ffffff25; padding: 9px 15px; border-radius: 30px; font-size: 13px; }
+        .content-section { margin: 55px 0; }
+        .content-section h2 { font-size: 27px; margin-bottom: 20px; }
+        .content-section p, .content-section li { line-height: 2; opacity: .85; }
+        .detail-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 18px; margin: 30px 0; }
+        .detail-card { padding: 25px; border: 1px solid #ffffff20; border-radius: 16px; background: #ffffff08; }
+        .detail-card h3 { color: #55e6df; margin-top: 0; }
+        .notice { border-left: 3px solid #55e6df; padding: 18px 22px; background: #ffffff08; line-height: 2; }
+        body.lang-fa .en { display: none; }
+        body.lang-en .fa { display: none; }
+        @media(max-width:600px) { .project-page { padding: 30px 18px 60px; } .project-hero { padding: 30px 0; } }
+    </style>
+</head>
+
+<body class="lang-en">
+
+<main class="project-page">
+
+    <a class="back-link" href="../index.html">← Back to Portfolio</a>
+
+    <header class="project-hero">
+        <div class="eyebrow">CYBER-PHYSICAL SYSTEMS / INDUSTRIAL SIMULATION</div>
+        <h1>Nuclear-Cyber Twin Engine</h1>
+
+        <p class="en">
+            A laboratory-oriented cyber-physical simulation environment
+            designed to explore industrial process behavior, control-system
+            interactions and cybersecurity monitoring in a controlled setting.
+        </p>
+
+        <p class="fa">
+            یک محیط آزمایشگاهی شبیه‌سازی سایبرفیزیکی برای بررسی رفتار فرایندهای
+            صنعتی، تعامل تجهیزات کنترلی و پایش امنیت سایبری در یک محیط کنترل‌شده.
+        </p>
+
+        <div class="project-meta">
+            <span>Digital Twin</span>
+            <span>PLC / SCADA</span>
+            <span>Industrial Simulation</span>
+            <span>OT Security</span>
+        </div>
+    </header>
+
+    <section class="content-section">
+        <h2 class="en">Project Overview</h2>
+        <h2 class="fa">معرفی پروژه</h2>
+
+        <p class="en">
+            NCT is an experimental environment for modeling the relationship
+            between industrial process variables and control-system behavior.
+            It provides a foundation for observing how changes in process
+            conditions are represented across simulated field and supervisory
+            components, and for studying the security implications of those
+            interactions.
+        </p>
+
+        <p class="fa">
+            پروژه NCT محیطی آزمایشی برای مدل‌سازی ارتباط میان متغیرهای فرایند
+            صنعتی و رفتار سیستم کنترل است. هدف آن فراهم‌کردن بستری برای مشاهده
+            تغییرات شرایط عملیاتی در اجزای شبیه‌سازی‌شده و بررسی پیامدهای امنیتی
+            تعامل میان این اجزاست.
+        </p>
+    </section>
+
+    <section class="content-section">
+        <h2 class="en">Simulation Environment</h2>
+        <h2 class="fa">محیط شبیه‌سازی</h2>
+
+        <div class="detail-grid">
+            <article class="detail-card">
+                <h3>PLC-01</h3>
+                <p class="en">Simulated control component representing the logic and process-control layer.</p>
+                <p class="fa">جزء کنترلی شبیه‌سازی‌شده برای نمایش منطق کنترل و لایه کنترل فرایند.</p>
+            </article>
+
+            <article class="detail-card">
+                <h3>SCADA-01</h3>
+                <p class="en">Supervisory component for observing process values and system status.</p>
+                <p class="fa">جزء نظارتی برای مشاهده مقادیر فرایند و وضعیت سیستم.</p>
+            </article>
+
+            <article class="detail-card">
+                <h3>Process Variables</h3>
+                <p class="en">Power, temperature, pressure and coolant-related variables in the simulation model.</p>
+                <p class="fa">متغیرهای توان، دما، فشار و پارامترهای مرتبط با خنک‌کننده در مدل شبیه‌سازی.</p>
+            </article>
+        </div>
+
+        <div class="notice en">
+            The environment is a laboratory simulation. It should not be
+            interpreted as a validated model of a real nuclear reactor or
+            an operational nuclear facility.
+        </div>
+
+        <div class="notice fa">
+            این محیط یک شبیه‌سازی آزمایشگاهی است و نباید به‌عنوان مدل اعتبارسنجی‌شده
+            یک راکتور هسته‌ای واقعی یا تأسیسات هسته‌ای عملیاتی تلقی شود.
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="en">Technical Architecture</h2>
+        <h2 class="fa">معماری فنی</h2>
+
+        <div class="detail-grid">
+            <article class="detail-card">
+                <h3 class="en">Process Layer</h3>
+                <h3 class="fa">لایه فرایند</h3>
+                <p class="en">Represents simulated physical variables and process states.</p>
+                <p class="fa">نمایش متغیرهای فیزیکی و وضعیت‌های فرایند در مدل آزمایشگاهی.</p>
+            </article>
+
+            <article class="detail-card">
+                <h3 class="en">Control Layer</h3>
+                <h3 class="fa">لایه کنترل</h3>
+                <p class="en">Represents control logic and interactions with the simulated process.</p>
+                <p class="fa">نمایش منطق کنترل و تعامل آن با فرایند شبیه‌سازی‌شده.</p>
+            </article>
+
+            <article class="detail-card">
+                <h3 class="en">Supervisory Layer</h3>
+                <h3 class="fa">لایه نظارتی</h3>
+                <p class="en">Provides a supervisory view of system variables and status.</p>
+                <p class="fa">فراهم‌کردن نمای نظارتی از متغیرها و وضعیت سیستم.</p>
+            </article>
+
+            <article class="detail-card">
+                <h3 class="en">Security Analysis</h3>
+                <h3 class="fa">تحلیل امنیتی</h3>
+                <p class="en">A research layer for examining communication and monitoring considerations.</p>
+                <p class="fa">لایه پژوهشی برای بررسی ارتباطات و ملاحظات پایش امنیتی.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="en">Technology & Concepts</h2>
+        <h2 class="fa">فناوری‌ها و مفاهیم</h2>
+
+        <div class="tech-list">
+            <span>Industrial Control Systems</span>
+            <span>PLC / SCADA</span>
+            <span>Digital Twin Concepts</span>
+            <span>Process Modeling</span>
+            <span>OT Security</span>
+            <span>Network Monitoring</span>
+            <span>Python</span>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="en">Development Status</h2>
+        <h2 class="fa">وضعیت توسعه</h2>
+
+        <div class="notice en">
+            The project is being developed as a controlled laboratory
+            environment for cyber-physical systems exploration, process
+            simulation and OT security research. Its scope is experimental
+            and should be distinguished from production control systems.
+        </div>
+
+        <div class="notice fa">
+            این پروژه به‌عنوان یک محیط آزمایشگاهی کنترل‌شده برای بررسی
+            سامانه‌های سایبرفیزیکی، شبیه‌سازی فرایند و پژوهش امنیت OT توسعه
+            داده می‌شود. دامنه آن آزمایشی است و باید از سیستم‌های کنترل
+            عملیاتی و تولیدی متمایز در نظر گرفته شود.
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="en">Project Links</h2>
+        <h2 class="fa">پیوندهای پروژه</h2>
+
+        <p>
+            <a href="https://github.com/ChiefSecurityOfficer"
+               target="_blank" rel="noopener noreferrer">
+                GitHub Profile ↗
+            </a>
+        </p>
+    </section>
+
+    <footer class="content-section">
+        <p>© <span id="year"></span> Amir Rezvani</p>
+        <a class="back-link" href="../index.html">← Portfolio Home</a>
+    </footer>
+
+</main>
+
+<script>
+    const savedLanguage = localStorage.getItem("portfolio-language") || "en";
+
+    function setProjectLanguage(language) {
+        document.body.classList.remove("lang-en", "lang-fa");
+        document.body.classList.add("lang-" + language);
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+    }
+
+    setProjectLanguage(savedLanguage);
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

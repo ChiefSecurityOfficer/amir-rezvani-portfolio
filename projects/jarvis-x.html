@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JARVIS-X | Local AI Assistant, Language Models and Persistent Memory by Amir Rezvani.">
+    <meta name="theme-color" content="#080d19">
+    <title>JARVIS-X | Amir Rezvani</title>
+    <link rel="stylesheet" href="../styles.css">
+
+    <style>
+        .project-detail {
+            padding: 150px 0 90px;
+        }
+
+        .project-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 35px;
+            color: #55e6df;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .project-back:hover {
+            gap: 15px;
+        }
+
+        .project-hero {
+            padding: 45px;
+            border: 1px solid rgba(85, 230, 223, .18);
+            border-radius: 22px;
+            background: rgba(15, 25, 45, .68);
+            margin-bottom: 35px;
+        }
+
+        .project-label {
+            color: #55e6df;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .project-hero h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            margin-bottom: 18px;
+            direction: ltr;
+            text-align: start;
+        }
+
+        .project-hero > p {
+            max-width: 850px;
+            line-height: 2.1;
+            color: #aab8ca;
+        }
+
+        .project-section {
+            margin-top: 35px;
+            padding: 32px;
+        }
+
+        .project-section h2 {
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        .project-section p {
+            line-height: 2.1;
+            color: #aab8ca;
+        }
+
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            text-align: center;
+            border: 1px solid rgba(85, 230, 223, .15);
+            border-radius: 14px;
+            background: rgba(85, 230, 223, .035);
+        }
+
+        .stat-card strong {
+            display: block;
+            color: #55e6df;
+            font-size: 25px;
+            direction: ltr;
+        }
+
+        .stat-card span {
+            display: block;
+            margin-top: 9px;
+            font-size: 12px;
+            color: #aab8ca;
+        }
+
+        .architecture {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .architecture-item {
+            padding: 20px 12px;
+            text-align: center;
+            border: 1px solid rgba(85, 230, 223, .2);
+            border-radius: 12px;
+            background: rgba(85, 230, 223, .04);
+            color: #dce8f4;
+        }
+
+        .architecture-item span {
+            display: block;
+            color: #55e6df;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tech-list span {
+            padding: 9px 16px;
+            border: 1px solid rgba(85, 230, 223, .2);
+            border-radius: 30px;
+            color: #55e6df;
+            font-size: 12px;
+        }
+
+        .project-note {
+            padding: 18px;
+            margin-top: 22px;
+            border-right: 3px solid #55e6df;
+            background: rgba(85, 230, 223, .045);
+            color: #aab8ca;
+            line-height: 2;
+            border-radius: 8px;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .project-links a {
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .project-detail {
+                padding-top: 115px;
+            }
+
+            .project-hero,
+            .project-section {
+                padding: 23px;
+            }
+
+            .project-hero h1 {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-grid"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">AR</span>
+                <span class="brand-name">AMIR <strong>REZVANI</strong></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="../index.html#home" data-fa="خانه" data-en="Home">خانه</a>
+                <a href="../index.html#projects" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a>
+                <a href="../index.html#contact" data-fa="ارتباط" data-en="Contact">ارتباط</a>
+            </div>
+
+            <button class="language-switch" id="languageSwitch" type="button">
+                <span>EN</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="project-detail">
+            <div class="container">
+
+                <a href="../index.html#projects" class="project-back"
+                   data-fa="← بازگشت به پروژه‌ها"
+                   data-en="← Back to Projects">
+                    ← بازگشت به پروژه‌ها
+                </a>
+
+                <!-- Hero -->
+                <div class="project-hero">
+                    <span class="project-label">LOCAL AI / PERSONAL INTELLIGENCE</span>
+
+                    <h1 class="gradient-text">JARVIS-X</h1>
+
+                    <p
+                        data-fa="JARVIS-X یک پروژه توسعه دستیار هوشمند محلی است که با تمرکز بر اجرای مدل‌های زبانی روی سخت‌افزار شخصی، مدیریت حافظه و ایجاد زیرساختی برای تعامل هوشمند توسعه پیدا می‌کند. هدف اصلی، ساخت محیطی مستقل، قابل توسعه و قابل کنترل برای اجرای قابلیت‌های هوش مصنوعی است."
+                        data-en="JARVIS-X is a local AI assistant project focused on running language models on personal hardware, managing persistent memory and building an infrastructure for intelligent interaction. Its primary goal is to create an independent, extensible and controllable environment for AI capabilities.">
+                        JARVIS-X یک پروژه توسعه دستیار هوشمند محلی است که با تمرکز بر اجرای مدل‌های زبانی روی سخت‌افزار شخصی، مدیریت حافظه و ایجاد زیرساختی برای تعامل هوشمند توسعه پیدا می‌کند. هدف اصلی، ساخت محیطی مستقل، قابل توسعه و قابل کنترل برای اجرای قابلیت‌های هوش مصنوعی است.
+                    </p>
+
+                    <div class="project-stats">
+                        <div class="stat-card">
+                            <strong>3</strong>
+                            <span data-fa="مدل محلی ثبت‌شده" data-en="Configured Local Models">مدل محلی ثبت‌شده</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <strong>SQLite</strong>
+                            <span data-fa="زیرساخت حافظه" data-en="Memory Storage">زیرساخت حافظه</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <strong>11</strong>
+                            <span data-fa="آزمون ثبت‌شده" data-en="Recorded Tests">آزمون ثبت‌شده</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <strong>Local</strong>
+                            <span data-fa="محیط اجرا" data-en="Execution Environment">محیط اجرا</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview -->
+                <section class="project-section glass-card">
+                    <h2 data-fa="معرفی پروژه" data-en="Project Overview">
+                        معرفی پروژه
+                    </h2>
+
+                    <p
+                        data-fa="JARVIS-X با رویکرد اجرای محلی مدل‌های زبانی طراحی شده است. این ساختار امکان آزمایش مدل‌های مختلف، مدیریت داده‌های حافظه و توسعه تدریجی قابلیت‌های دستیار را فراهم می‌کند. استفاده از زیرساخت محلی، کنترل بیشتری بر محیط اجرا و نحوه نگهداری داده‌ها ایجاد می‌کند."
+                        data-en="JARVIS-X is designed around local language model execution. Its architecture supports experimenting with different models, managing memory data and gradually extending assistant capabilities. A local infrastructure provides greater control over the execution environment and data handling.">
+                        JARVIS-X با رویکرد اجرای محلی مدل‌های زبانی طراحی شده است. این ساختار امکان آزمایش مدل‌های مختلف، مدیریت داده‌های حافظه و توسعه تدریجی قابلیت‌های دستیار را فراهم می‌کند. استفاده از زیرساخت محلی، کنترل بیشتری بر محیط اجرا و نحوه نگهداری داده‌ها ایجاد می‌کند.
+                    </p>
+                </section>
+
+                <!-- Architecture -->
+                <section class="project-section glass-card">
+                    <h2 data-fa="ساختار مفهومی سیستم" data-en="System Architecture">
+                        ساختار مفهومی سیستم
+                    </h2>
+
+                    <p
+                        data-fa="ساختار مفهومی پروژه از چند بخش اصلی تشکیل شده است که در کنار یکدیگر چرخه تعامل با دستیار محلی را شکل می‌دهند."
+                        data-en="The project's conceptual architecture consists of several core components that work together to support interaction with the local assistant.">
+                        ساختار مفهومی پروژه از چند بخش اصلی تشکیل شده است که در کنار یکدیگر چرخه تعامل با دستیار محلی را شکل می‌دهند.
+                    </p>
+
+                    <div class="architecture">
+                        <div class="architecture-item">
+                            <span>01</span>
+                            <strong data-fa="ورودی کاربر" data-en="User Input">ورودی کاربر</strong>
+                        </div>
+
+                        <div class="architecture-item">
+                            <span>02</span>
+                            <strong data-fa="پردازش درخواست" data-en="Request Processing">پردازش درخواست</strong>
+                        </div>
+
+                        <div class="architecture-item">
+                            <span>03</span>
+                            <strong data-fa="مدل زبانی محلی" data-en="Local Language Model">مدل زبانی محلی</strong>
+                        </div>
+
+                        <div class="architecture-item">
+                            <span>04</span>
+                            <strong data-fa="مدیریت حافظه" data-en="Memory Management">مدیریت حافظه</strong>
+                        </div>
+
+                        <div class="architecture-item">
+                            <span>05</span>
+                            <strong data-fa="پاسخ دستیار" data-en="Assistant Response">پاسخ دستیار</strong>
+                        </div>
+                    </div>
+
+                    <div class="project-note"
+                         data-fa="این نمودار نمایش معماری مفهومی پروژه است و لزوماً به معنای تکمیل یا استقرار تمام اجزای آن در نسخه فعلی نیست."
+                         data-en="This diagram represents the conceptual architecture and does not imply that every component has been fully implemented or deployed in the current version.">
+                        این نمودار نمایش معماری مفهومی پروژه است و لزوماً به معنای تکمیل یا استقرار تمام اجزای آن در نسخه فعلی نیست.
+                    </div>
+                </section>
+
+                <!-- Models -->
+                <section class="project-section glass-card">
+                    <h2 data-fa="مدل‌های زبانی مورد استفاده" data-en="Configured Language Models">
+                        مدل‌های زبانی مورد استفاده
+                    </h2>
+
+                    <p
+                        data-fa="در محیط توسعه JARVIS-X، چند مدل محلی از طریق Ollama برای آزمایش و بررسی قابلیت‌های دستیار در نظر گرفته شده‌اند."
+                        data-en="Several local models have been configured through Ollama in the JARVIS-X development environment for experimentation and assistant capability evaluation.">
+                        در محیط توسعه JARVIS-X، چند مدل محلی از طریق Ollama برای آزمایش و بررسی قابلیت‌های دستیار در نظر گرفته شده‌اند.
+                    </p>
+
+                    <div class="tech-list">
+                        <span>qwen2.5:1.5b</span>
+                        <span>qwen3.5:0.8b</span>
+                        <span>ibnsina-1.5b:Q4_K_M</span>
+                    </div>
+
+                    <div class="project-note"
+                         data-fa="مدل‌های بالا در محیط محلی ثبت شده‌اند. وجود آن‌ها در فهرست مدل‌ها به‌تنهایی به معنای برابری عملکرد، کیفیت یا توانایی آن‌ها نیست."
+                         data-en="The models listed above are configured in the local environment. Their presence does not imply equivalent performance, quality or capabilities.">
+                        مدل‌های بالا در محیط محلی ثبت شده‌اند. وجود آن‌ها در فهرست مدل‌ها به‌تنهایی به معنای برابری عملکرد، کیفیت یا توانایی آن‌ها نیست.
+                    </div>
+                </section>
+
+                <!-- Memory -->
+                <section class="project-section glass-card">
+                    <h2 data-fa="مدیریت حافظه و ذخیره‌سازی" data-en="Memory & Storage">
+                        مدیریت حافظه و ذخیره‌سازی
+                    </h2>
+
+                    <p
+                        data-fa="برای ذخیره‌سازی داده‌های مرتبط با حافظه پروژه از SQLite استفاده شده است. پایگاه داده jarvis_memory.db زیرساخت ذخیره‌سازی محلی را تشکیل می‌دهد و می‌تواند مبنایی برای توسعه قابلیت‌های مدیریت زمینه و اطلاعات پایدار باشد."
+                        data-en="SQLite is used for project memory storage. The jarvis_memory.db database provides a local persistence layer and can serve as a foundation for developing context and persistent information management capabilities.">
+                        برای ذخیره‌سازی داده‌های مرتبط با حافظه پروژه از SQLite استفاده شده است. پایگاه داده jarvis_memory.db زیرساخت ذخیره‌سازی محلی را تشکیل می‌دهد و می‌تواند مبنایی برای توسعه قابلیت‌های مدیریت زمینه و اطلاعات پایدار باشد.
+                    </p>
+
+                    <div class="project-stats">
+                        <div class="stat-card">
+                            <strong>SQLite</strong>
+                            <span data-fa="موتور پایگاه داده" data-en="Database Engine">موتور پایگاه داده</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <strong>jarvis_memory.db</strong>
+                            <span data-fa="فایل پایگاه داده" data-en="Database File">فایل پایگاه داده</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Technologies -->
+                <section class="project-section glass-card">
+                    <h2 data-fa="فناوری‌ها و ابزارها" data-en="Technologies & Tools">
+                        فناوری‌ها و ابزارها
+                    </h2>
+
+                    <div class="tech-list">
+                        <span>Python</span>
+                        <span>Ollama</span>
+                        <span>SQLite</span>
+                        <span>Local LLM</span>
+                        <span>Qwen</span>
+                        <span>JSON</span>
+                    </div>
+                </section>
+
+                <!-- Development -->
+                <section class="project-section glass-card">
+                    <h2 data-fa="وضعیت و مسیر توسعه" data-en="Development Status & Roadmap">
+                        وضعیت و مسیر توسعه
+                    </h2>
+
+                    <p
+                        data-fa="JARVIS-X یک محیط در حال توسعه و آزمایش است. مسیر توسعه آن بر بهبود مدیریت حافظه، ارزیابی مدل‌های محلی، افزایش پایداری اجرا و گسترش قابلیت‌های تعاملی متمرکز است."
+                        data-en="JARVIS-X is an evolving development and experimentation environment. Its roadmap focuses on improving memory management, evaluating local models, increasing execution reliability and extending interactive capabilities.">
+                        JARVIS-X یک محیط در حال توسعه و آزمایش است. مسیر توسعه آن بر بهبود مدیریت حافظه، ارزیابی مدل‌های محلی، افزایش پایداری اجرا و گسترش قابلیت‌های تعاملی متمرکز است.
+                    </p>
+
+                    <div class="project-note"
+                         data-fa="در وضعیت ثبت‌شده پروژه، ۱۱ آزمون وجود داشته است. این عدد مربوط به مجموعه آزمون‌های ثبت‌شده همان نسخه است و به‌تنهایی تضمین‌کننده پوشش کامل یا کیفیت همه قابلیت‌ها نیست."
+                         data-en="The recorded project state included 11 tests. This figure refers to the test suite in that version and does not by itself guarantee complete coverage or quality of every capability.">
+                        در وضعیت ثبت‌شده پروژه، ۱۱ آزمون وجود داشته است. این عدد مربوط به مجموعه آزمون‌های ثبت‌شده همان نسخه است و به‌تنهایی تضمین‌کننده پوشش کامل یا کیفیت همه قابلیت‌ها نیست.
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/ChiefSecurityOfficer"
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn btn-primary">
+                            GitHub Profile ↗
+                        </a>
+
+                        <a href="../index.html#projects"
+                           class="btn btn-outline"
+                           data-fa="بازگشت به پروژه‌ها"
+                           data-en="Back to Projects">
+                            بازگشت به پروژه‌ها
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="brand footer-brand" href="../index.html">
+                <span class="brand-mark">AR</span>
+                <span class="brand-name">AMIR <strong>REZVANI</strong></span>
+            </a>
+
+            <p data-fa="پژوهش، توسعه و ساخت سامانه‌های هوشمند محلی."
+               data-en="Research, development and local intelligent systems.">
+                پژوهش، توسعه و ساخت سامانه‌های هوشمند محلی.
+            </p>
+
+            <span class="copyright">
+                © <span id="currentYear">2026</span> Amir Rezvani
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        const languageSwitch = document.getElementById("languageSwitch");
+
+        function applyLanguage(language) {
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+
+            document.body.classList.toggle("lang-fa", language === "fa");
+            document.body.classList.toggle("lang-en", language === "en");
+
+            document.querySelectorAll("[data-fa][data-en]").forEach(element => {
+                element.textContent =
+                    language === "fa"
+                        ? element.getAttribute("data-fa")
+                        : element.getAttribute("data-en");
+            });
+
+            languageSwitch.innerHTML =
+                language === "fa" ? "<span>EN</span>" : "<span>FA</span>";
+
+            localStorage.setItem("portfolio-language", language);
+        }
+
+        const savedLanguage =
+            localStorage.getItem("portfolio-language") || "fa";
+
+        applyLanguage(savedLanguage);
+
+        languageSwitch.addEventListener("click", () => {
+            const currentLanguage =
+                document.documentElement.lang === "fa" ? "fa" : "en";
+
+            applyLanguage(currentLanguage === "fa" ? "en" : "fa");
+        });
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
