@@ -431,3 +431,31 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
         });
     });
 })();
+
+
+/* 12. Whole-page ambient interaction — expertise, profile and research cards */
+(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduce || !fine) return;
+    const targets = document.querySelectorAll(".expertise-card, .info-card, .research-item");
+    targets.forEach((card) => {
+        let frame = 0;
+        card.addEventListener("pointermove", (event) => {
+            if (frame) cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const rect = card.getBoundingClientRect();
+                const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+                const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+                card.style.setProperty("--card-pointer-x", x.toFixed(1) + "%");
+                card.style.setProperty("--card-pointer-y", y.toFixed(1) + "%");
+            });
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            card.style.setProperty("--card-pointer-x", "50%");
+            card.style.setProperty("--card-pointer-y", "50%");
+        });
+    });
+})();
