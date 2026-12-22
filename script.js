@@ -271,7 +271,7 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
         const label = link ? (link.dataset[language] || link.textContent.trim()) : section.id.toUpperCase();
         const englishLabel = {
             home: "HOME", about: "ABOUT", expertise: "EXPERTISE",
-            projects: "PROJECTS", research: "RESEARCH", contact: "CONTACT"
+            approach: "SYSTEMS METHOD", projects: "PROJECTS", research: "RESEARCH", contact: "CONTACT"
         }[section.id] || label.toUpperCase();
         return String(index + 1).padStart(2, "0") + " / " + englishLabel;
     };
