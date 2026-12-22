@@ -149,3 +149,63 @@ applyLanguage(currentLanguage);
 updateActiveNavigation();
 
 console.log("Amir Rezvani Portfolio initialized successfully.");
+
+
+/* =====================================
+   6. IMMERSIVE MOTION LAYER
+   Subtle pointer depth + scroll reveals.
+===================================== */
+(() => {
+    const reducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const heroVisual = document.querySelector(".hero-visual");
+    const finePointer = window.matchMedia &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (!reducedMotion && heroVisual && finePointer) {
+        let pointerFrame = null;
+        heroVisual.addEventListener("pointermove", (event) => {
+            if (pointerFrame) cancelAnimationFrame(pointerFrame);
+            pointerFrame = requestAnimationFrame(() => {
+                const rect = heroVisual.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                heroVisual.style.setProperty("--hero-x", (x * 9).toFixed(2) + "px");
+                heroVisual.style.setProperty("--hero-y", (y * 7).toFixed(2) + "px");
+            });
+        });
+        heroVisual.addEventListener("pointerleave", () => {
+            heroVisual.style.setProperty("--hero-x", "0px");
+            heroVisual.style.setProperty("--hero-y", "0px");
+        });
+    }
+
+    const revealTargets = document.querySelectorAll(
+        ".section-heading, .about-main, .info-card, .expertise-card, " +
+        ".project-card, .research-item, .contact-panel"
+    );
+
+    revealTargets.forEach((element) => element.classList.add("motion-reveal"));
+
+    if (!reducedMotion && "IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+        revealTargets.forEach((element) => revealObserver.observe(element));
+    } else {
+        revealTargets.forEach((element) => element.classList.add("is-visible"));
+    }
+
+    const updateScrollState = () => {
+        document.body.classList.toggle("has-scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    updateScrollState();
+})();
