@@ -253,10 +253,13 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
     const rail = document.createElement("aside");
     rail.className = "scroll-experience-rail";
     rail.setAttribute("aria-hidden", "true");
-    rail.innerHTML = '<div class="scroll-rail-track"><span class="scroll-rail-fill"></span><span class="scroll-rail-marker"></span></div><div class="scroll-rail-copy"><span>PORTFOLIO / EXPLORATION</span><strong class="scroll-rail-title">01 / HOME</strong></div>';
+    rail.innerHTML = '<div class="scroll-rail-track"><span class="scroll-rail-fill"></span><span class="scroll-rail-marker"></span></div><div class="scroll-rail-copy"><span>PORTFOLIO / EXPLORATION</span><strong class="scroll-rail-title">01 / HOME</strong><small class="scroll-rail-percent">00% COMPLETE</small></div>';
     document.body.appendChild(rail);
 
     const title = rail.querySelector(".scroll-rail-title");
+    const railTrack = rail.querySelector(".scroll-rail-track");
+    const marker = rail.querySelector(".scroll-rail-marker");
+    const percentLabel = rail.querySelector(".scroll-rail-percent");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const navLinks = [...document.querySelectorAll(".nav-links a")];
     let activeIndex = 0;
@@ -278,6 +281,13 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
         document.body.style.setProperty("--scroll-progress", progress.toFixed(4));
+        const progressPercent = Math.round(progress * 100);
+        document.body.style.setProperty("--scroll-progress-percent", progressPercent + "%");
+        if (percentLabel) percentLabel.textContent = String(progressPercent).padStart(2, "0") + "% COMPLETE";
+        if (railTrack && marker) {
+            const markerTravel = Math.max(0, railTrack.clientHeight - marker.offsetHeight);
+            marker.style.top = (progress * markerTravel) + "px";
+        }
 
         const viewportAnchor = window.innerHeight * 0.52;
         let nextIndex = 0;
