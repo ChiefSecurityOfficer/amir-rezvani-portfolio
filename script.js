@@ -209,3 +209,33 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
     window.addEventListener("scroll", updateScrollState, { passive: true });
     updateScrollState();
 })();
+
+
+/* =====================================
+   7. IMMERSIVE POINTER DEPTH — v2
+===================================== */
+(() => {
+  const visual = document.querySelector(".hero-visual");
+  const frame = document.querySelector(".visual-frame");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!visual || !frame || reduced || !fine) return;
+  let raf = 0;
+  visual.addEventListener("pointermove", (event) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = visual.getBoundingClientRect();
+      const px = (event.clientX - r.left) / r.width - .5;
+      const py = (event.clientY - r.top) / r.height - .5;
+      frame.style.transform = `translateZ(42px) rotateY(${(-5 + px * 5).toFixed(2)}deg) rotateX(${(2 - py * 4).toFixed(2)}deg)`;
+      visual.style.setProperty("--pointer-glow-x", `${(px * 30 + 50).toFixed(1)}%`);
+      visual.style.setProperty("--pointer-glow-y", `${(py * 30 + 50).toFixed(1)}%`);
+    });
+  });
+  visual.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(raf);
+    frame.style.transform = "";
+    visual.style.removeProperty("--pointer-glow-x");
+    visual.style.removeProperty("--pointer-glow-y");
+  });
+})();
