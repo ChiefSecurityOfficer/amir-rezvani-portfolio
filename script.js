@@ -239,3 +239,105 @@ console.log("Amir Rezvani Portfolio initialized successfully.");
     visual.style.removeProperty("--pointer-glow-y");
   });
 })();
+
+
+/* =========================================
+   8. SCROLL-DRIVEN SITE NAVIGATION & DEPTH
+   Section-aware atmosphere, progress and
+   restrained parallax across the full page.
+========================================= */
+(() => {
+    const pageSections = [...document.querySelectorAll("main > section[id]")];
+    if (!pageSections.length) return;
+
+    const rail = document.createElement("aside");
+    rail.className = "scroll-experience-rail";
+    rail.setAttribute("aria-hidden", "true");
+    rail.innerHTML = '<div class="scroll-rail-track"><span class="scroll-rail-fill"></span><span class="scroll-rail-marker"></span></div><div class="scroll-rail-copy"><span>PORTFOLIO / EXPLORATION</span><strong class="scroll-rail-title">01 / HOME</strong></div>';
+    document.body.appendChild(rail);
+
+    const title = rail.querySelector(".scroll-rail-title");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const navLinks = [...document.querySelectorAll(".nav-links a")];
+    let activeIndex = 0;
+    let scheduled = false;
+
+    const getSectionLabel = (section, index) => {
+        const link = navLinks.find(item => item.getAttribute("href") === "#" + section.id);
+        const language = document.documentElement.lang === "en" ? "en" : "fa";
+        const label = link ? (link.dataset[language] || link.textContent.trim()) : section.id.toUpperCase();
+        const englishLabel = {
+            home: "HOME", about: "ABOUT", expertise: "EXPERTISE",
+            projects: "PROJECTS", research: "RESEARCH", contact: "CONTACT"
+        }[section.id] || label.toUpperCase();
+        return String(index + 1).padStart(2, "0") + " / " + englishLabel;
+    };
+
+    const updateScrollExperience = () => {
+        scheduled = false;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        document.body.style.setProperty("--scroll-progress", progress.toFixed(4));
+
+        const viewportAnchor = window.innerHeight * 0.52;
+        let nextIndex = 0;
+        let nearestDistance = Infinity;
+
+        pageSections.forEach((section, index) => {
+            const rect = section.getBoundingClientRect();
+            const distance = viewportAnchor < rect.top
+                ? rect.top - viewportAnchor
+                : viewportAnchor > rect.bottom
+                    ? viewportAnchor - rect.bottom
+                    : 0;
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                nextIndex = index;
+            }
+            const localProgress = Math.min(1, Math.max(0,
+                (viewportAnchor - rect.top) / Math.max(1, rect.height)));
+            section.style.setProperty("--section-progress", localProgress.toFixed(3));
+        });
+
+        if (nextIndex !== activeIndex || !title.textContent) {
+            activeIndex = nextIndex;
+            pageSections.forEach((section, index) => {
+                section.classList.toggle("scroll-current", index === activeIndex);
+            });
+            title.textContent = getSectionLabel(pageSections[activeIndex], activeIndex);
+            rail.classList.toggle("is-hidden", activeIndex === 0 && progress < .015);
+        }
+
+        const hero = document.querySelector(".hero-visual");
+        if (hero && !reducedMotion) {
+            const heroRect = hero.getBoundingClientRect();
+            const shift = Math.min(58, Math.max(-12, -heroRect.top * .075));
+            hero.style.setProperty("--hero-scroll-shift", shift.toFixed(1) + "px");
+        }
+    };
+
+    const requestUpdate = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(updateScrollExperience);
+    };
+
+    pageSections.forEach((section, sectionIndex) => {
+        section.querySelectorAll(".expertise-card,.project-card,.research-item,.info-card").forEach((card, cardIndex) => {
+            card.style.setProperty("--card-index", Math.min(cardIndex, 7));
+        });
+        section.classList.toggle("scroll-current", sectionIndex === 0);
+    });
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    window.addEventListener("orientationchange", requestUpdate, { passive: true });
+    requestUpdate();
+
+    if (typeof MutationObserver !== "undefined") {
+        const languageObserver = new MutationObserver(() => {
+            title.textContent = getSectionLabel(pageSections[activeIndex], activeIndex);
+        });
+        languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+})();
