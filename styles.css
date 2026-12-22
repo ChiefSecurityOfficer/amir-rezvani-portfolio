@@ -2034,3 +2034,67 @@ body { --scroll-progress: 0; --scroll-hue: 190; }
     .project-card-link,.project-stage::after { transition:none; }
     .project-card-link:hover { transform:none; }
 }
+
+
+/* 24. Pointer-aware light, depth and micro-interactions */
+.project-card-link {
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+    isolation: isolate;
+}
+.project-card-link::before {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--pointer-x) var(--pointer-y), rgba(86,224,239,.13), rgba(137,111,244,.055) 34%, transparent 68%);
+    transition: opacity .35s ease;
+}
+.project-card-link:hover::before,
+.project-card-link:focus-visible::before { opacity: 1; }
+.project-stage {
+    background:
+      radial-gradient(220px circle at var(--pointer-x) var(--pointer-y), rgba(var(--stage-accent),.2), transparent 68%),
+      radial-gradient(ellipse at 50% 48%, rgba(var(--stage-accent),.13), transparent 48%),
+      linear-gradient(135deg,rgba(8,18,35,.98),rgba(12,21,42,.78));
+    transition: border-color .35s ease, filter .35s ease;
+}
+.project-card-link:hover .project-stage,
+.project-card-link:focus-visible .project-stage {
+    border-color: rgba(var(--stage-accent),.55);
+    filter: saturate(1.16) brightness(1.08);
+}
+.project-card-link:hover .stage-ring.ring-a,
+.project-card-link:focus-visible .stage-ring.ring-a {
+    transform: translate(-50%,-50%) rotate(-18deg) rotateX(65deg) scale(1.08);
+}
+.project-card-link:hover .stage-ring.ring-b,
+.project-card-link:focus-visible .stage-ring.ring-b {
+    transform: translate(-50%,-50%) rotate(61deg) rotateX(66deg) scale(1.045);
+}
+.project-card-link:hover .stage-ring.ring-c,
+.project-card-link:focus-visible .stage-ring.ring-c {
+    transform: translate(-50%,-50%) rotate(3deg) rotateX(70deg) scale(1.035);
+}
+.stage-ring { transition: transform .65s cubic-bezier(.2,.7,.2,1), border-color .35s ease; }
+.stage-core { transition: box-shadow .4s ease, filter .4s ease; }
+.project-card-link:hover .stage-core,
+.project-card-link:focus-visible .stage-core {
+    filter: brightness(1.18);
+    box-shadow: 0 0 38px rgba(var(--stage-accent),.38), inset 0 0 20px rgba(var(--stage-accent),.28);
+}
+.project-card-link .project-tags span { transition: border-color .3s ease, background .3s ease, transform .3s ease; }
+.project-card-link:hover .project-tags span,
+.project-card-link:focus-visible .project-tags span {
+    border-color: rgba(91,220,235,.28);
+    background: rgba(61,177,199,.09);
+}
+.project-card-link:hover .project-tags span:nth-child(2) { transition-delay: 35ms; }
+.project-card-link:hover .project-tags span:nth-child(3) { transition-delay: 70ms; }
+@media (prefers-reduced-motion: reduce) {
+    .project-card-link::before,.project-stage,.stage-ring,.stage-core,.project-card-link .project-tags span { transition: none !important; }
+    .project-card-link:hover .stage-ring,.project-card-link:focus-visible .stage-ring { transform: translate(-50%,-50%); }
+}
